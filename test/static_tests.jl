@@ -69,6 +69,58 @@ end
         @test_throws ArgumentError spec_parameters(path)
     end
 
+    @testset "spec summary contract" begin
+        # scripts/validate_gnn_spec.py consumes exactly these key=value lines,
+        # so the key set and order are part of the contract.
+        lines = split(spec_summary(), '\n'; keepempty = false)
+        @test [String(first(split(line, '='; limit = 2))) for line in lines] == [
+            "model_name",
+            "m_prior_mean",
+            "m_prior_variance",
+            "w_prior_shape",
+            "w_prior_rate",
+            "data_mean",
+            "data_precision",
+            "n_observations",
+            "vmp_iterations",
+            "seed",
+        ]
+        @test lines[1] == "model_name=" * spec_model_name()
+        expected = (
+            PARAMETERS.m_prior_mean,
+            PARAMETERS.m_prior_variance,
+            PARAMETERS.w_prior_shape,
+            PARAMETERS.w_prior_rate,
+            PARAMETERS.data_mean,
+            PARAMETERS.data_precision,
+            PARAMETERS.n_observations,
+            PARAMETERS.vmp_iterations,
+            PARAMETERS.seed,
+        )
+        for (line, value) in zip(lines[2:end], expected)
+            number = tryparse(Float64, String(last(split(line, '='; limit = 2))))
+            @test number !== nothing
+            @test number == value
+        end
+    end
+
+    @testset "spec reader rejects malformed declarations" begin
+        path = joinpath(mktempdir(), "malformed.gnn.md")
+        write(
+            path,
+            "# GNN Specification: malformed\n\n## InitialParameterization\n\nm_prior_mean = { (not-a-number) }\n",
+        )
+        @test_throws ArgumentError spec_scalar(path, "m_prior_mean")
+        @test_throws ArgumentError spec_parameters(path)
+    end
+
+    @testset "spec reader handles a truncated document" begin
+        path = joinpath(mktempdir(), "truncated.gnn.md")
+        write(path, "# GNN Specification: truncated\n\n## InitialParameterization\n")
+        @test spec_section(path, "InitialParameterization") == ""
+        @test_throws ArgumentError spec_scalar(path, "m_prior_mean")
+    end
+
     @testset "integer settings reject authored fractions and invalid values" begin
         document = read(SPEC_PATH, String)
         mktempdir() do directory
@@ -179,6 +231,30 @@ end
             for pattern in RETIRED_API
                 @test !occursin(pattern, text)
             end
+        end
+    end
+
+    @testset "retired API patterns still match their calls" begin
+        # A pattern that stopped matching anything would make the notebook check
+        # above vacuous, so each pattern is pinned to a real call form, and
+        # identifier-prefixed helpers such as custom_inference( must stay
+        # unmatched because of the lookbehind.
+        samples = (
+            "result = inference(model)",
+            "dv = datavar(Float64)",
+            "model = create_model()",
+            "setmarginal!(dv, dist)",
+            "marginal = getmarginal(dv)",
+            "subscribe!(dv, handler)",
+            "unsubscribe!(dv)",
+        )
+        @test length(samples) == length(RETIRED_API)
+        for (pattern, sample) in zip(RETIRED_API, samples)
+            @test occursin(pattern, sample)
+        end
+        masked = "xinference( xdatavar( xcreate_model( xsetmarginal!( xgetmarginal( xsubscribe!( xunsubscribe!("
+        for pattern in RETIRED_API
+            @test !occursin(pattern, masked)
         end
     end
 end
