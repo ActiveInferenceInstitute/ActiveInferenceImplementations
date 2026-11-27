@@ -118,7 +118,7 @@ CI cannot diverge:
 ```
 
 `./run.sh` with no argument runs `test-fast`. The measured wall time and test
-count of each arm live in [`docs/gate-timings.md`](docs/gate-timings.md), which
+count of each arm live in [`docs/operations/gate-timings.md`](docs/operations/gate-timings.md), which
 `python3 scripts/measure_gates.py` generates and `./run.sh docs` checks.
 
 The GNN validation needs a runtime with the pinned GNN distribution
@@ -151,13 +151,13 @@ Two environment notes from running the gates on macOS:
 [docs/documentation-index.md](docs/documentation-index.md) is the flat index of
 every long-lived page. The hub links:
 
-- [docs/repository-layout.md](docs/repository-layout.md) — what every tracked
+- [docs/reference/repository-layout.md](docs/reference/repository-layout.md) — what every tracked
   file and folder is for, and how the pieces fit together.
-- [docs/notebooks.md](docs/notebooks.md) — teaching order, how to run the
+- [docs/guides/notebooks.md](docs/guides/notebooks.md) — teaching order, how to run the
   notebooks, and why executing them rewrites committed outputs.
-- [docs/gnn-conformance.md](docs/gnn-conformance.md) — the GNN pin, the three
+- [docs/verification/gnn-conformance.md](docs/verification/gnn-conformance.md) — the GNN pin, the three
   readers, the digest checks, and the gate's exit codes.
-- [docs/gate-timings.md](docs/gate-timings.md) — generated per-arm wall times and
+- [docs/operations/gate-timings.md](docs/operations/gate-timings.md) — generated per-arm wall times and
   test counts.
 
 Folder-level guides live next to the material they describe:
