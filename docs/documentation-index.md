@@ -8,15 +8,15 @@ added here in the same change that adds it.
 
 - [README.md](README.md) — documentation hub: what exists and where to start.
 - [documentation-index.md](documentation-index.md) — this flat index.
-- [repository-layout.md](repository-layout.md) — every tracked file and folder,
+- [repository-layout.md](reference/repository-layout.md) — every tracked file and folder,
   and how the notebook environment is assembled.
-- [notebooks.md](notebooks.md) — teaching order, how to run the notebooks, and
+- [notebooks.md](guides/notebooks.md) — teaching order, how to run the notebooks, and
   what executing them changes in git.
-- [gnn-conformance.md](gnn-conformance.md) — the GNN pin record, the three
+- [gnn-conformance.md](verification/gnn-conformance.md) — the GNN pin record, the three
   readers, the digest checks, and the conformance gate.
-- [gate-timings.md](gate-timings.md) — generated: per-arm wall times and test
+- [gate-timings.md](operations/gate-timings.md) — generated: per-arm wall times and test
   counts for `./run.sh`.
-- [gate-baseline.md](gate-baseline.md) — the measured pre-change baseline those
+- [gate-baseline.md](operations/gate-baseline.md) — the measured pre-change baseline those
   arms replaced.
 
 ## Repository root
@@ -56,3 +56,15 @@ added here in the same change that adds it.
 - [`../.aii/docs/README.md`](../.aii/docs/README.md) — sidecar documentation hub.
 - [`../.aii/docs/INTEGRATION.md`](../.aii/docs/INTEGRATION.md) — how the sidecar
   is read by InstituteOS tooling.
+
+## Manuscript
+
+- [`manuscript/00_abstract.md`](manuscript/00_abstract.md)
+- [`manuscript/01_introduction.md`](manuscript/01_introduction.md)
+- [`manuscript/02_methods.md`](manuscript/02_methods.md)
+- [`manuscript/03_results.md`](manuscript/03_results.md)
+- [`manuscript/04_reproducibility.md`](manuscript/04_reproducibility.md)
+- [`manuscript/99_references.md`](manuscript/99_references.md)
+- [`manuscript/AGENTS.md`](manuscript/AGENTS.md)
+- [`manuscript/README.md`](manuscript/README.md)
+- [`manuscript/preamble.md`](manuscript/preamble.md)

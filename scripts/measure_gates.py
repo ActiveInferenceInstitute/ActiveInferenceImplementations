@@ -1,13 +1,13 @@
 """Run the gate arms and record their measured numbers in one generated page.
 
-`docs/gate-timings.md` is the single place where arm wall times and test counts
+`docs/operations/gate-timings.md` is the single place where arm wall times and test counts
 live. This script produces it by running `./run.sh <arm>` for every measured
 arm, so no number in the document is hand-typed. `--check` (the `docs` arm of
 `./run.sh`) verifies instead that every arm `./run.sh --list` reports has a row
 in the page; it never runs an arm.
 
 Usage:
-    python3 scripts/measure_gates.py            # refresh docs/gate-timings.md
+    python3 scripts/measure_gates.py            # refresh docs/operations/gate-timings.md
     python3 scripts/measure_gates.py --check    # arms and page agree
 
 Exit codes: 0 success (all arms passed / the page is current), 1 failure.
@@ -26,7 +26,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOC = ROOT / "docs" / "gate-timings.md"
+DOC = ROOT / "docs" / "operations" / "gate-timings.md"
 RECEIPT = ROOT / "_build" / "gnn" / "validation-receipt.json"
 MEASURED = ("lint", "test-fast", "test", "docs", "gnn", "contract", "notebooks")
 LAST_SUMMARY = re.compile(r"Test Summary:")

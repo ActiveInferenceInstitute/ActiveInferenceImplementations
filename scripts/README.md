@@ -65,7 +65,7 @@ External URLs are not fetched. Exit `1` lists each failure as
 ## `measure_gates.py`
 
 Runs every measured arm of `run.sh`, times it, and writes
-`docs/gate-timings.md` with the wall times, Julia test counts, and the host
+`docs/operations/gate-timings.md` with the wall times, Julia test counts, and the host
 environment. `--check` (used by the `docs` arm) only verifies that every arm
 `./run.sh --list` reports has a row; it never runs an arm. No number in that page
 is hand-typed.
