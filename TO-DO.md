@@ -35,10 +35,10 @@ Sections:
 ### 2026-11-11 — modular `docs/` tree
 
 - [x] ✓ Add `docs/README.md` as the documentation index plus
-      `docs/repository-layout.md`, `docs/notebooks.md`, and
-      `docs/gnn-conformance.md`; link the index from `README.md` and name the docs
+      `docs/reference/repository-layout.md`, `docs/guides/notebooks.md`, and
+      `docs/verification/gnn-conformance.md`; link the index from `README.md` and name the docs
       locations in `AGENTS.md`. No notebook or Julia execution was involved.
-- [x] Corrected the stale CI job naming in `docs/gnn-conformance.md` and
+- [x] Corrected the stale CI job naming in `docs/verification/gnn-conformance.md` and
       `.github/GNN.md` to `gate` / `gates (julia 1.13, python 3.12)`; added the
       existing `contract` arm to the documentation hub. Continuing upkeep
       remains required when notebooks, specifications, or pins change.
@@ -54,10 +54,10 @@ Sections:
       default arm) and the full suite, which includes it, so no test runs twice.
 - [x] ✓ Added `scripts/check_docs_links.py` (relative links, heading anchors,
       documentation-index completeness) and `scripts/measure_gates.py`, which
-      generates `docs/gate-timings.md`; `./run.sh docs` fails when an arm is
+      generates `docs/operations/gate-timings.md`; `./run.sh docs` fails when an arm is
       missing from that page.
 - [x] ✓ Added `docs/documentation-index.md` and linked it from the hub.
-- [ ] Regenerate `docs/gate-timings.md`. The page records `Commit 4c7c708`, which
+- [ ] Regenerate `docs/operations/gate-timings.md`. The page records `Commit 4c7c708`, which
       is not an ancestor of `origin/main` (`git merge-base --is-ancestor 4c7c708
       origin/main` fails; that commit exists only on `origin/workflows/migration`),
       and `scripts/measure_gates.py --check` asserts only that every
@@ -88,10 +88,10 @@ Sections:
       resolves to, with the four changed parser digests recomputed from that
       commit's exact blobs (`markdown_parser_parameter.py` is unchanged). The
       pin strings in `.github/GNN.md`, `docs/README.md`,
-      `docs/gnn-conformance.md` and `RxInfer.jl/01_message_passing.ipynb`
-      moved with it. `docs/gate-timings.md` is generated, so its `gnn` row
+      `docs/verification/gnn-conformance.md` and `RxInfer.jl/01_message_passing.ipynb`
+      moved with it. `docs/operations/gate-timings.md` is generated, so its `gnn` row
       (`gnn 5.0.3`, measured 2026-11-12) is not hand-edited; it moves with the
-      open regeneration item above. `docs/gate-baseline.md` keeps its historical
+      open regeneration item above. `docs/operations/gate-baseline.md` keeps its historical
       pre-change row.
       Upstream's `docs/downstream/importers.json` row needs re-observation once
       this lands.

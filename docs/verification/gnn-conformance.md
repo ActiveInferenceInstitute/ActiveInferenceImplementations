@@ -1,7 +1,7 @@
 # GNN conformance gate
 
 The mean-field VMP Normal model in
-[`../specs/normal_vmp.gnn.md`](../specs/normal_vmp.gnn.md) is declared in
+[`../specs/normal_vmp.gnn.md`](../../specs/normal_vmp.gnn.md) is declared in
 [Generalized Notation Notation](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation)
 (GNN). It is the single source of truth for the notebook, the Julia test suite,
 and the validation gate. This page explains how the gate proves that the
@@ -9,7 +9,7 @@ document and its readers agree.
 
 ## The pin
 
-[`../specs/gnn-pin.json`](../specs/gnn-pin.json) is the canonical pin record,
+[`../specs/gnn-pin.json`](../../specs/gnn-pin.json) is the canonical pin record,
 schema `gnn-importer-pin/v1`. It records the
 repository, tag `v5.1.0`, commit `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`,
 GNN language version, recording date, and the SHA-256 digests of five parser
@@ -17,7 +17,7 @@ files. The validator reads these exact filenames; it does not enumerate the
 directory. Bumping the pin is a deliberate paired change: update the commit and
 the parser digests together, then re-run the gate.
 
-[`../.github/GNN.md`](../.github/GNN.md) is the short pointer: it names the pin
+[`../.github/GNN.md`](../../.github/GNN.md) is the short pointer: it names the pin
 file, the revision, the job, and what the job parses. This page is the long form.
 
 ## Three independent readers
@@ -25,12 +25,12 @@ file, the revision, the job, and what the job parses. This page is the long form
 The gate compares the same declared scalars read three ways:
 
 1. the **pinned upstream parser**, run in a subprocess through
-   [`../scripts/gnn_parser_probe.py`](../scripts/gnn_parser_probe.py), the only
+   [`../scripts/gnn_parser_probe.py`](../../scripts/gnn_parser_probe.py), the only
    module that imports the upstream `gnn` package;
 2. the **regular-expression reader** inside
-   [`../scripts/validate_gnn_spec.py`](../scripts/validate_gnn_spec.py);
+   [`../scripts/validate_gnn_spec.py`](../../scripts/validate_gnn_spec.py);
 3. the **dependency-free Julia reader** in
-   [`../src/spec_reader.jl`](../src/spec_reader.jl), also included by the notebook
+   [`../src/spec_reader.jl`](../../src/spec_reader.jl), also included by the notebook
    and the test suite.
 
 Agreement covers the settings consumed by the reader. It does not execute the
@@ -111,15 +111,15 @@ validator invocation is
 
 The job key is `gate`; its display name is
 `gates (julia 1.13, python 3.12)`, and both live in
-[`../.github/workflows/ci.yml`](../.github/workflows/ci.yml). The workflow does
+[`../.github/workflows/ci.yml`](../../.github/workflows/ci.yml). The workflow does
 not use the `ActiveInferenceInstitute/.github` composite action; it pins
 `astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2` and relies on
-[`../uv.toml`](../uv.toml) (`required-version = "==0.13.7"`). It then calls
+[`../uv.toml`](../../uv.toml) (`required-version = "==0.13.7"`). It then calls
 `./run.sh gnn`, which provisions a Python 3.12 runtime from the pin, runs the
 validator, and asserts the installed `gnn` version equals the pin's tag without
 the leading `v`. The validator already enforces that version equality, so the
 workspace does not repeat the check in a second step. The measured arm wall time
-is in [`gate-timings.md`](gate-timings.md).
+is in [`gate-timings.md`](../operations/gate-timings.md).
 
 ## Scope
 

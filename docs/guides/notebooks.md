@@ -1,21 +1,21 @@
 # Notebooks
 
 The teaching material is two self-contained Jupyter notebooks in
-[`../RxInfer.jl/`](../RxInfer.jl/README.md), executed top to bottom against the
-repository's committed [`../Project.toml`](../Project.toml).
+[`../RxInfer.jl/`](../../RxInfer.jl/README.md), executed top to bottom against the
+repository's committed [`../Project.toml`](../../Project.toml).
 
 ## Teaching order
 
 | Notebook | Topic | Model source |
 | --- | --- | --- |
-| [`00_intro.ipynb`](../RxInfer.jl/00_intro.ipynb) | Infer the bias of a coin with a Beta–Bernoulli model in RxInfer.jl, rebuild the posterior by hand from individual messages, and scale the dataset. | Links to the canonical `specs/coin_flip.gnn.md` in [ActInf_RxInfer](https://github.com/ActiveInferenceInstitute/ActInf_RxInfer); no second copy is declared here. |
-| [`01_message_passing.ipynb`](../RxInfer.jl/01_message_passing.ipynb) | Mean-field variational message passing (VMP) for the mean and precision of a Normal model. | Reads priors, data statistics, observation count, iteration count, and seed from [`../specs/normal_vmp.gnn.md`](../specs/normal_vmp.gnn.md) through [`../src/spec_reader.jl`](../src/spec_reader.jl). |
+| [`00_intro.ipynb`](../../RxInfer.jl/00_intro.ipynb) | Infer the bias of a coin with a Beta–Bernoulli model in RxInfer.jl, rebuild the posterior by hand from individual messages, and scale the dataset. | Links to the canonical `specs/coin_flip.gnn.md` in [ActInf_RxInfer](https://github.com/ActiveInferenceInstitute/ActInf_RxInfer); no second copy is declared here. |
+| [`01_message_passing.ipynb`](../../RxInfer.jl/01_message_passing.ipynb) | Mean-field variational message passing (VMP) for the mean and precision of a Normal model. | Reads priors, data statistics, observation count, iteration count, and seed from [`../specs/normal_vmp.gnn.md`](../../specs/normal_vmp.gnn.md) through [`../src/spec_reader.jl`](../../src/spec_reader.jl). |
 
 The notebooks use the current RxInfer 6 API (`infer`, `MeanField`,
 `@initialization`, `@call_message_update_rule`, `free_energy`), not the retired
-reactive interface. [`../test/static_tests.jl`](../test/static_tests.jl) guards
+reactive interface. [`../test/static_tests.jl`](../../test/static_tests.jl) guards
 retired API tokens; the Python validator checks canonical-document signposts.
-[`../test/runtests.jl`](../test/runtests.jl) runs independent inference recovery.
+[`../test/runtests.jl`](../../test/runtests.jl) runs independent inference recovery.
 These checks do not execute the notebooks or compare their retained posteriors;
 headless notebook execution is a separate arm.
 
@@ -46,7 +46,7 @@ required for the notebooks themselves.
 
 CI executes both notebooks headlessly with `nbconvert --execute` on Julia 1.13
 through `./run.sh notebooks`; see
-[`../.github/workflows/ci.yml`](../.github/workflows/ci.yml). That arm writes
+[`../.github/workflows/ci.yml`](../../.github/workflows/ci.yml). That arm writes
 into `_build/executed` and never overwrites the committed outputs. Notebook
 execution is deliberately not part of the fast arm: `./run.sh test-fast` reads
 the notebooks as text and never runs a kernel, so the default local gate stays
@@ -62,7 +62,7 @@ side effect to discard. This is a deliberate maintainer choice; there is no
 ## Environment notes
 
 These were observed running the gates on macOS and are recorded in the
-[`../README.md`](../README.md) as well:
+[`../README.md`](../../README.md) as well:
 
 - If GR (the default `Plots.jl` backend) cannot load `libssl.3.dylib`, export
   `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/opt/openssl@3/lib:/usr/lib` before
