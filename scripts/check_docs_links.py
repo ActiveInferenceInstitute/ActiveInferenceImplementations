@@ -153,12 +153,14 @@ def check(root: Path) -> list[str]:
         failures.append(f"{INDEX}: documentation index is missing")
     else:
         index_text = index.read_text(encoding="utf-8")
-        for page in sorted((root / "docs").glob("*.md")):
-            if page.name in ("README.md", INDEX.name):
+        docs_root = root / "docs"
+        for page in sorted(docs_root.rglob("*.md")):
+            if page in (hub, index):
                 continue
-            link = f"({page.name})"
+            relative_page = page.relative_to(docs_root).as_posix()
+            link = f"({relative_page})"
             if link not in index_text:
-                failures.append(f"{INDEX}: does not list docs/{page.name}")
+                failures.append(f"{INDEX}: does not list docs/{relative_page}")
         if hub.is_file():
             hub_text = strip_fences(hub.read_text(encoding="utf-8"))
             if INDEX.name not in hub_text:

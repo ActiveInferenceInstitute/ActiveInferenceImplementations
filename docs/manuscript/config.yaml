@@ -1,0 +1,31 @@
+paper:
+  title: "Executable lessons in probabilistic inference with RxInfer"
+  subtitle: "Teaching conjugacy and mean-field variational message passing"
+
+authors:
+  - name: "Active Inference Institute"
+
+publication:
+  repository_url: "https://github.com/ActiveInferenceInstitute/ActiveInferenceImplementations"
+  release_status: "unreleased"
+
+metadata:
+  language: "en"
+  license: "CC-BY-4.0"
+
+keywords:
+  - "probabilistic inference"
+  - "Julia"
+  - "RxInfer"
+  - "message passing"
+  - "computational education"
+
+manuscript_dir: "docs/manuscript"
+
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
