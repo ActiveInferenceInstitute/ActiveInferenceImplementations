@@ -19,6 +19,38 @@ retired API tokens; the Python validator checks canonical-document signposts.
 These checks do not execute the notebooks or compare their retained posteriors;
 headless notebook execution is a separate arm.
 
+## Trace the parameters before opening Jupyter
+
+For the coin exercise, locate the prior and observation count in the
+[standalone coin specification](https://github.com/ActiveInferenceInstitute/ActInf_RxInfer/blob/4ee4551fbd7eef515169c7fe7c1f01292270d172/specs/coin_flip.gnn.md).
+Use the successes and failures from your notebook run to form the two shape
+parameters of the updated Beta distribution. Compare its mean with the
+notebook's message-passing result. The number of successes comes from the
+observations in that run.
+
+For the Normal exercise, read the model's two priors and the data generation
+parameters in [`normal_vmp.gnn.md`](../../specs/normal_vmp.gnn.md). Predict the
+data variance from the declared precision. From the repository root, use the
+same reader as the notebook to check your reading:
+
+```sh
+julia --startup-file=no -e '
+include("src/spec_reader.jl")
+p = spec_parameters()
+println((prior_mean = p.m_prior_mean, prior_variance = p.m_prior_variance,
+         data_mean = p.data_mean, data_variance = inv(p.data_precision),
+         observations = p.n_observations, iterations = p.vmp_iterations))
+'
+```
+
+The command reads the declared parameters without loading RxInfer. Once the
+project dependencies are installed, `./run.sh test-fast` checks the reader
+and the notebook sources. After running the Normal notebook, compare the
+posterior mean with the **sample**
+mean and posterior precision with the **sample** precision. The declared
+data-generation values describe the sampling distribution. The separate
+`./run.sh test` arm checks numerical recovery by the native VMP model.
+
 ## Run them
 
 From the repository root:
