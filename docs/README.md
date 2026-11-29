@@ -56,8 +56,8 @@ records and the shell script.
   how to run them.
 - [`../specs/README.md`](../specs/README.md) — the GNN document and the pin.
 - [`../specs/gnn-pin.json`](../specs/gnn-pin.json) — the canonical pin record,
-  schema `gnn-importer-pin/v1` (tag `v5.2.1`, commit
-  `c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`).
+  schema `gnn-importer-pin/v1` (tag `v5.3.0`, commit
+  `8db7dab691a9707854f7aa9622b3e2c269383332`).
 - [`../.github/GNN.md`](../.github/GNN.md) — what the conformance job parses.
 - [`../src/README.md`](../src/README.md) — the dependency-free Julia spec reader.
 - [`../scripts/README.md`](../scripts/README.md) — validation, documentation and
