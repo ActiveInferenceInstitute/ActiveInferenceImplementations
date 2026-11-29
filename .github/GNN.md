@@ -7,8 +7,8 @@ the shared gate arms; the arm name is not a separate CI job.
 
 It reads [`../specs/gnn-pin.json`](../specs/gnn-pin.json), the canonical pin
 record with schema `gnn-importer-pin/v1`, which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.0`
-(`4a7cccce6d4d7cb483f00323ec5cdd79300f3464`).
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.1`
+(`c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`).
 
 The arm installs that commit into its own runtime (or uses
 `$GNN_RUNTIME_PYTHON`, or a `$GNN_ROOT` checkout), verifies the recorded parser
