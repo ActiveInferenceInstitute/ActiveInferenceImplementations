@@ -85,10 +85,11 @@ of each check.
 
 ## Outputs and git
 
-The notebooks keep their rendered cell outputs in git. Executing a notebook
-rewrites the committed outputs, so a notebook run is a content change, not a
-side effect to discard. This is a deliberate maintainer choice; there is no
-`nbstripout` hook.
+The source notebooks keep their cell outputs in Git. Running and saving a
+notebook in Jupyter updates the tracked `.ipynb` file. For a headless run, open
+the executed notebooks under `_build/executed/` to see the new results.
+`./run.sh notebooks` writes these copies and leaves the tracked notebooks
+unchanged.
 
 ## Environment notes
 

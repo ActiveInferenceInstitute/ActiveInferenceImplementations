@@ -142,8 +142,8 @@ Two environment notes from running the gates on macOS:
   `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/opt/openssl@3/lib:/usr/lib` before
   starting Jupyter. `./run.sh notebooks` does this itself when the Homebrew
   OpenSSL directory exists, which is what makes the arm reproducible on macOS.
-- The notebooks keep their rendered outputs in git, so executing them rewrites
-  the committed outputs.
+- Saving a notebook in Jupyter updates its tracked outputs. `./run.sh notebooks`
+  writes executed copies to `_build/executed/` and preserves the tracked notebooks.
 
 ## Documentation
 
@@ -154,7 +154,7 @@ every long-lived page. The hub links:
 - [docs/reference/repository-layout.md](docs/reference/repository-layout.md) — what every tracked
   file and folder is for, and how the pieces fit together.
 - [docs/guides/notebooks.md](docs/guides/notebooks.md) — teaching order, how to run the
-  notebooks, and why executing them rewrites committed outputs.
+  notebooks, and where interactive and headless runs save their outputs.
 - [docs/verification/gnn-conformance.md](docs/verification/gnn-conformance.md) — the GNN pin, the three
   readers, the digest checks, and the gate's exit codes.
 - [docs/operations/gate-timings.md](docs/operations/gate-timings.md) — generated per-arm wall times and
