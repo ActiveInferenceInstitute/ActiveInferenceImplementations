@@ -28,4 +28,4 @@ repository for `*.gnn.md`.
 The workflow pins `astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2`
 with `uv` 0.13.7, which [`../uv.toml`](../uv.toml) also requires. It does not use
 the `ActiveInferenceInstitute/.github` composite action. Measured wall time is in
-[`../docs/gate-timings.md`](../docs/operations/gate-timings.md).
+[`docs/operations/gate-timings.md`](../docs/operations/gate-timings.md).
