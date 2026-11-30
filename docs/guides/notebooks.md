@@ -76,13 +76,12 @@ inside the kernel. Then launch Jupyter from the repository root and open the
 notebooks under `RxInfer.jl/`. No environment variables or configuration are
 required for the notebooks themselves.
 
-CI executes both notebooks headlessly with `nbconvert --execute` on Julia 1.13
-through `./run.sh notebooks`; see
-[`../.github/workflows/ci.yml`](../../.github/workflows/ci.yml). That arm writes
-into `_build/executed` and never overwrites the committed outputs. Notebook
-execution is deliberately not part of the fast arm: `./run.sh test-fast` reads
-the notebooks as text and never runs a kernel, so the default local gate stays
-in seconds.
+Run `./run.sh notebooks` for headless execution with `nbconvert --execute`.
+The [CI workflow](../../.github/workflows/ci.yml) selects this command on Julia
+1.13. The arm writes executed notebooks under `_build/executed/`.
+`./run.sh test-fast` checks the notebook sources without starting a kernel.
+See [verification and gate operations](../operations/README.md) for the scope
+of each check.
 
 ## Outputs and git
 

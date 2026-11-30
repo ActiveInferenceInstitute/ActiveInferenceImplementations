@@ -77,7 +77,14 @@ Unexpected programming/protocol failures remain visible.
 
 ## Run it locally
 
-`./run.sh gnn` is the arm CI calls. It uses, in order of precedence:
+`./run.sh gnn` is the arm configured in the CI workflow. The validator starts
+a separate pinned parser runtime, which needs Python 3.12 through 3.14 and
+GNN's installed dependencies even when the source comes from a local Git
+checkout. A local checkout must contain the pinned commit. The branch checked
+out in that repository can be any branch.
+
+The gate also needs Julia for the independent reader. CI provisions Python
+3.12 and Julia 1.13. The arm selects a parser runtime in this order:
 
 1. `$GNN_RUNTIME_PYTHON` — an interpreter whose `gnn` package is installed at the
    pinned revision;
@@ -129,3 +136,9 @@ pinned semantic validator and consistency checker. It also checks that the
 notebooks keep pointing at their canonical GNN documents. The Beta–Bernoulli
 coin model used by `00_intro.ipynb` is not declared here; its canonical document
 is `specs/coin_flip.gnn.md` in [ActInf_RxInfer](https://github.com/ActiveInferenceInstitute/ActInf_RxInfer).
+
+The Normal notebook executes the model through RxInfer and consumes the
+declared parameters directly. The [notebook guide](../guides/notebooks.md)
+explains how to run that implementation. The
+[operations guide](../operations/README.md) distinguishes the parser,
+native inference, and headless notebook results.
