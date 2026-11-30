@@ -14,6 +14,8 @@ added here in the same change that adds it.
   what executing them changes in git.
 - [gnn-conformance.md](verification/gnn-conformance.md) — the GNN pin record, the three
   readers, the digest checks, and the conformance gate.
+- [operations/README.md](operations/README.md) — test arms and the evidence
+  they produce.
 - [gate-timings.md](operations/gate-timings.md) — generated: per-arm wall times and test
   counts for `./run.sh`.
 - [gate-baseline.md](operations/gate-baseline.md) — the measured pre-change baseline those
