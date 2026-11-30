@@ -35,5 +35,6 @@ Then launch Jupyter from the repository root and open the notebooks. No
 environment variables are required. CI executes both notebooks with
 `nbconvert --execute` on Julia 1.13.
 
-The notebooks keep their rendered outputs in git, so executing them rewrites
-the committed outputs.
+Saving a notebook in Jupyter updates the outputs in its tracked `.ipynb` file.
+The headless `./run.sh notebooks` command writes copies to `_build/executed/`
+from the repository root. Open those copies to view results from that run.
