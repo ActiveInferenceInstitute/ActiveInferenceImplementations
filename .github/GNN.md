@@ -4,6 +4,8 @@ The job key is `gate`, its display name is
 `gates (julia 1.13, python 3.12)`, and both are defined in
 [`.github/workflows/ci.yml`](workflows/ci.yml). It calls `./run.sh gnn` among
 the shared gate arms; the arm name is not a separate CI job.
+Hosted GitHub Actions is currently unavailable for the organization, so the job
+does not run; the evidence is a local `./run.sh gnn`.
 
 It reads [`../specs/gnn-pin.json`](../specs/gnn-pin.json), the canonical pin
 record with schema `gnn-importer-pin/v1`, which pins
