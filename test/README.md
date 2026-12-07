@@ -10,6 +10,7 @@ CLI, failure domains, archive lifetime, and actual pinned-runtime contracts:
 | `runtests.jl` | `./run.sh test` | yes | includes static gates and adds independent mean-field VMP recovery |
 | `test_validate_gnn_spec.py` | Python unittest; included by `./run.sh gnn` | no | offline CLI/input/error-domain and owned Git-archive regressions |
 | `test_validate_gnn_spec_runtime.py` | Python unittest with explicit runtime admission | no | actual pinned parser, Julia reader, source-selection, JSON receipt, rejection, and archive-cleanup contracts |
+| `test_workflow_pin_docs.py` | Python unittest; included by `./run.sh gnn` | no | action SHAs quoted in `.github/GNN.md` are pins `ci.yml` uses |
 
 Run from the repository root:
 
