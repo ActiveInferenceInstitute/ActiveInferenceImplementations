@@ -59,7 +59,7 @@ GNN maintains a [downstream adoption guide](https://github.com/ActiveInferenceIn
 ## Prerequisites
 
 - [Julia](https://julialang.org/downloads/) 1.13 — the notebooks were refreshed
-  against RxInfer 6 and are executed on Julia 1.13 in CI. The `[compat]` bounds
+  against RxInfer 6 and are executed on Julia 1.13 by the local gate. The `[compat]` bounds
   in `Project.toml` follow the notebook dependencies (RxInfer 6 supports Julia
   1.10 and newer).
 - [Jupyter](https://jupyter.org/install) with the
@@ -103,7 +103,9 @@ environment variables or configuration are required.
 
 [`run.sh`](run.sh) is the single gate entry point. Every arm is separately
 runnable, and `.github/workflows/ci.yml` calls the same arms, so a local run and
-CI cannot diverge:
+CI cannot diverge. Hosted GitHub Actions is currently unavailable for the
+organization, so the workflow does not run; the evidence for a change is a
+local `./run.sh gate` (every arm, failures aggregated):
 
 ```sh
 ./run.sh setup        # Julia environment, notebook runtime, IJulia kernel

@@ -11,7 +11,7 @@ document and its readers agree.
 
 [`../specs/gnn-pin.json`](../../specs/gnn-pin.json) is the canonical pin record,
 schema `gnn-importer-pin/v1`. It records the
-repository, tag `v5.4.0`, commit `e2bba8ae2bb5c656558a59cfa5927229f3f4e436`,
+repository, tag `v6.0.0`, commit `574a43ed25670d52e1e6c0a8418ab25cb2f47041`,
 GNN language version, recording date, and the SHA-256 digests of five parser
 files. The validator reads these exact filenames; it does not enumerate the
 directory. Bumping the pin is a deliberate paired change: update the commit and
