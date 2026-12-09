@@ -7,12 +7,13 @@ this host, one run each. Runtimes provisioned by `setup` and `gnn` are
 reused between runs; a first run that has to download them is slower and
 is not the steady-state number. `./run.sh docs` fails when an arm reported by
 `./run.sh --list` has no row here, so this page cannot silently drift from
-the entry point.
+the entry point. An arm passed to `--skip` keeps its row with status
+`skipped` and the reason it was not measured.
 
 Refresh it with:
 
 ```sh
-python3 scripts/measure_gates.py
+python3 scripts/measure_gates.py --skip notebooks
 ```
 
 The pre-change baseline those arms replaced is recorded in
@@ -22,24 +23,24 @@ The pre-change baseline those arms replaced is recorded in
 
 | Item | Value |
 | --- | --- |
-| Commit | 4c7c708 |
-| Measured | 2026-11-12 14:41 UTC |
-| Host | macOS-27.0.1-arm64-arm-64bit-Mach-O |
-| Julia | julia version 1.13.3 |
-| Python | Python 3.15.2 |
-| uv | uv 0.13.7 (Homebrew 2026-11-03 aarch64-apple-darwin) |
+| Commit | 5d23d33 |
+| Measured | 2026-12-09 22:22 UTC |
+| Host | macOS-27.2.1-arm64-arm-64bit-Mach-O |
+| Julia | julia version 1.13.4 |
+| Python | Python 3.14.10 |
+| uv | uv 0.13.13 (Homebrew 2026-12-04 aarch64-apple-darwin) |
 
 ## Arms
 
 | Arm | Command | Status | Wall time (s) | Result |
 | --- | --- | --- | --- | --- |
-| `lint` | `./run.sh lint` | pass | 0.2 | ok |
-| `test-fast` | `./run.sh test-fast` | pass | 1.9 | 39 pass |
-| `test` | `./run.sh test` | pass | 8.7 | 47 pass |
-| `docs` | `./run.sh docs` | pass | 0.2 | ok |
-| `gnn` | `./run.sh gnn` | pass | 0.8 | gnn 5.0.3 (pin 8f293d9ba810) |
-| `contract` | `./run.sh contract` | pass | 0.1 | ok |
-| `notebooks` | `./run.sh notebooks` | pass | 30.2 | 2 notebooks executed |
+| `lint` | `./run.sh lint` | pass | 0.4 | ok |
+| `test-fast` | `./run.sh test-fast` | pass | 2.5 | 452 pass |
+| `test` | `./run.sh test` | pass | 12.0 | 460 pass |
+| `docs` | `./run.sh docs` | pass | 1.5 | ok |
+| `gnn` | `./run.sh gnn` | pass | 10.0 | gnn 6.0.0 (pin 574a43ed2567) |
+| `contract` | `./run.sh contract` | pass | 0.9 | ok |
+| `notebooks` | `./run.sh notebooks` | skipped | - | not measured, needs Jupyter |
 
 ## Not measured
 
