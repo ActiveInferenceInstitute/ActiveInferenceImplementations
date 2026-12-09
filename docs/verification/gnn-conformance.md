@@ -120,7 +120,7 @@ The job key is `gate`; its display name is
 `gates (julia 1.13, python 3.12)`, and both live in
 [`../.github/workflows/ci.yml`](../../.github/workflows/ci.yml). The workflow does
 not use the `ActiveInferenceInstitute/.github` composite action; it pins
-`astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2` and relies on
+`astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d` and relies on
 [`../uv.toml`](../../uv.toml) (`required-version = "==0.13.7"`). It then calls
 `./run.sh gnn`, which provisions a Python 3.12 runtime from the pin, runs the
 validator, and asserts the installed `gnn` version equals the pin's tag without

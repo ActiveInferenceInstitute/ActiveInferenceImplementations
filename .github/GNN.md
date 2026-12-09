@@ -27,7 +27,7 @@ still name the document they use, and asserts the installed `gnn` version equals
 the pin's tag without the leading `v`. It does not scan the rest of the
 repository for `*.gnn.md`.
 
-The workflow pins `astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2`
+The workflow pins `astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d`
 with `uv` 0.13.7, which [`../uv.toml`](../uv.toml) also requires. It does not use
 the `ActiveInferenceInstitute/.github` composite action. Measured wall time is in
 [`docs/operations/gate-timings.md`](../docs/operations/gate-timings.md).
