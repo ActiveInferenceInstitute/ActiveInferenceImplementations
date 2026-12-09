@@ -112,11 +112,30 @@ arm_lint() {
     bash -n run.sh
 }
 
+# Fail early, with the fix, when Project.toml's packages are not installed in
+# the active depot (a fresh host), instead of a stack trace from `using`.
+require_julia_packages() {
+    "$JULIA_BIN" --project=. --startup-file=no --history-file=no -e '
+        import TOML
+        deps = keys(get(TOML.parsefile(Base.active_project()), "deps", Dict()))
+        missing = filter(collect(deps)) do name
+            pkg = Base.identify_package(name)
+            pkg === nothing || Base.locate_package(pkg) === nothing
+        end
+        if !isempty(missing)
+            println(stderr, "Julia packages not installed: ", join(sort(missing), ", "))
+            println(stderr, "Run ./run.sh setup (or: julia --project=. -e \"using Pkg; Pkg.instantiate()\") first.")
+            exit(3)
+        end'
+}
+
 arm_test_fast() {
+    require_julia_packages || return
     "$JULIA_BIN" --project=. test/static_tests.jl
 }
 
 arm_test() {
+    require_julia_packages || return
     "$JULIA_BIN" --project=. test/runtests.jl
 }
 
