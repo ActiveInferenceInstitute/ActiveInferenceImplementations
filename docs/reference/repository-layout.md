@@ -61,8 +61,6 @@ Julia package to install; `Project.toml` is the notebook environment.
 
 ## Source versus generated
 
-Everything tracked is hand-maintained except two files: the two `.ipynb` files
-keep their rendered cell outputs in git, so executing a notebook rewrites
-committed content, and [`gate-timings.md`](../operations/gate-timings.md) is written by
-`python3 scripts/measure_gates.py`. The `docs` arm fails when an arm of
-`run.sh` has no row in that page.
+The [manuscript](../manuscript/README.md) includes generated sample and iteration tables, five illustrations and a hash manifest. See the [scripts guide](../../scripts/README.md) for generation and validation commands. Rendered publications go under the ignored output directory.
+
+The notebooks retain rendered cell outputs. Headless execution writes separate copies under the build directory. The [gate timing report](../operations/gate-timings.md) comes from the measurement script and records results at the revision named in the report.
