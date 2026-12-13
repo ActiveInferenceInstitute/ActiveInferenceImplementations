@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 try:
     from normal_figures import DATA, PAGES, PAPER, audit, evidence, manifest
+    from normal_paper import calculate
     from normal_reference import integrate, rate_parts
 finally:
     sys.path.pop(0)
@@ -58,9 +59,22 @@ class TestNormalReference(unittest.TestCase):
         fine = integrate(p, data, radius=12, intervals=16384)
         for x, y in zip(coarse, fine):
             self.assertAlmostEqual(x, y, places=10)
-        self.assertAlmostEqual(fine.variance, .06947823, places=8)
-        self.assertAlmostEqual(rows[-1][2], .06807830, places=8)
-        self.assertAlmostEqual(rows[1][3], .02821733, places=8)
+        self.assertAlmostEqual(fine.variance, 0.06947823, places=8)
+        self.assertAlmostEqual(rows[-1][2], 0.06807830, places=8)
+        self.assertAlmostEqual(rows[1][3], 0.02821733, places=8)
+
+    def test_reported_comparisons(self):
+        record = calculate()
+        abstract = (PAPER / "00_abstract.md").read_text()
+        results = (PAPER / "03_results.md").read_text()
+        ref = record["numerical_reference"]
+        fit = record["iterations"][-1]
+        self.assertIn(f"{record['step_two']['relative_excess_percent']:.1f}%", abstract)
+        self.assertIn(f"{record['relative_variance_shortfall_percent']:.3f}%", abstract)
+        self.assertIn(f"{abs(fit['mean'] - ref['mean']):.6f}", abstract)
+        for key, precision in (("mean", 6), ("variance", 8), ("precision", 8)):
+            line = f"| ${fit[key]:.{precision}f}$ | ${ref[key]:.{precision}f}$ |"
+            self.assertIn(line, results)
 
     def test_figure_inputs_and_placement(self):
         self.assertEqual(manifest(), (DATA / "SHA256SUMS").read_text())

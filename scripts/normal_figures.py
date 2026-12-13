@@ -46,8 +46,10 @@ def audit(p, data, rows):
 def evidence():
     if f"GNN SHA256 {digest(SPEC)}" not in (DATA / "source.txt").read_text().splitlines():
         raise ValueError("GNN source changed. Rerun scripts/capture_normal.jl")
-    p = {key: float(value) for key, value in re.findall(
-        r"^(\w+)=\{\(([^)]+)\)\}$", SPEC.read_text(), flags=re.MULTILINE)}
+    p = {
+        key: float(value)
+        for key, value in re.findall(r"^(\w+)=\{\(([^)]+)\)\}$", SPEC.read_text(), flags=re.MULTILINE)
+    }
     with (DATA / "sample.csv").open() as f:
         data = [float(row["observation"]) for row in csv.DictReader(f)]
     with (DATA / "iterations.csv").open() as f:
@@ -57,28 +59,43 @@ def evidence():
 
 
 def manifest():
-    paths = [Path(__file__), ROOT / "scripts/normal_reference.py", ROOT / "scripts/capture_normal.jl", SPEC,
-             *(DATA / name for name in ("source.txt", "sample.csv", "iterations.csv")),
-             *(DATA / f"{name}.png" for name in PAGES)]
+    paths = [
+        Path(__file__),
+        ROOT / "scripts/normal_reference.py",
+        ROOT / "scripts/capture_normal.jl",
+        SPEC,
+        *(DATA / name for name in ("source.txt", "sample.csv", "iterations.csv")),
+        *(DATA / f"{name}.png" for name in PAGES),
+    ]
     return "".join(f"{digest(path)}  {path.relative_to(ROOT)}\n" for path in paths)
 
 
 def render(p, data, rows):
     # Keep the verification path usable without any plotting dependencies.
     import matplotlib as mpl
+
     mpl.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib import patheffects
     import numpy as np
+    from matplotlib import patheffects
 
     ink, blue, green, rust = "#0D273C", "#2555A0", "#00726B", "#B34A28"
     pale, sea, sun = "#F1F5F5", "#4EDBC0", "#FFB577"
-    mpl.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12,
-                         "axes.spines.top": False, "axes.spines.right": False,
-                         "axes.edgecolor": "#97A8AC", "axes.facecolor": "none",
-                         "xtick.color": ink, "ytick.color": ink, "mathtext.fontset": "dejavusans"})
+    mpl.rcParams.update(
+        {
+            "font.family": "DejaVu Sans",
+            "font.size": 12,
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+            "axes.edgecolor": "#97A8AC",
+            "axes.facecolor": "none",
+            "xtick.color": ink,
+            "ytick.color": ink,
+            "mathtext.fontset": "dejavusans",
+        }
+    )
     n, k = len(data), len(rows)
-    _, mu, v, w, f = rows[-1]
+    _, mu, _, w, f = rows[-1]
     ybar = statistics.fmean(data)
 
     def label(x, y, text, size=13, color=ink, weight="normal", align="left"):
@@ -87,9 +104,9 @@ def render(p, data, rows):
     def page(number, title):
         nonlocal fig
         fig = plt.figure(figsize=(7, 7.75), facecolor=pale)
-        label(.065, .941, f"0{number}   /   NORMAL INFERENCE", 11, green, "bold")
-        label(.935, .941, f"SEED   {p['seed']:g}", 11, green, "bold", "right")
-        label(.065, .856, title, 21, ink, "bold")
+        label(0.065, 0.941, f"0{number}   /   NORMAL INFERENCE", 11, green, "bold")
+        label(0.935, 0.941, f"SEED   {p['seed']:g}", 11, green, "bold", "right")
+        label(0.065, 0.856, title, 21, ink, "bold")
 
     def save(name):
         fig.savefig(DATA / f"{name}.png", dpi=250, metadata={"Software": "normal_figures.py"})
@@ -97,21 +114,21 @@ def render(p, data, rows):
 
     # Equal peak heights show the change in width on a shared m scale.
     fig = plt.figure(figsize=(7, 6.7), facecolor=ink)
-    label(.063, .93, "RXINFER    /    VARIATIONAL MESSAGE PASSING", 12, sea, "bold")
-    label(.063, .825, "Learning a mean", 27, "white", "bold")
-    label(.063, .746, "Width of the Normal factor at each step", 14, "white")
-    ax = fig.add_axes([.12, .15, .815, .53])
+    label(0.063, 0.93, "RXINFER    /    VARIATIONAL MESSAGE PASSING", 12, sea, "bold")
+    label(0.063, 0.825, "Learning a mean", 27, "white", "bold")
+    label(0.063, 0.746, "Width of the Normal factor at each step", 14, "white")
+    ax = fig.add_axes([0.12, 0.15, 0.815, 0.53])
     x = np.linspace(-10, 10, 1601)
     for t, center, variance, *_ in rows:
-        height = .85 * np.exp(-.5 * (x - center) ** 2 / variance)
+        height = 0.85 * np.exp(-0.5 * (x - center) ** 2 / variance)
         c = sun if t == 1 else sea
-        ax.fill_between(x, t, t - height, color=c, alpha=.68)
+        ax.fill_between(x, t, t - height, color=c, alpha=0.68)
         ax.plot(x, t - height, color=c, lw=1.5)
-    ax.set(xlim=(-10, 10), ylim=(k + .3, 0), yticks=range(1, k + 1), xticks=range(-10, 11, 2))
+    ax.set(xlim=(-10, 10), ylim=(k + 0.3, 0), yticks=range(1, k + 1), xticks=range(-10, 11, 2))
     ax.tick_params(colors="white", length=0, pad=8)
     ax.spines[:].set_visible(False)
-    label(.065, .046, "Step", 11, "white", "bold")
-    label(.54, .046, "Mean parameter m  •  each peak scaled to one", 11, "white", align="center")
+    label(0.065, 0.046, "Step", 11, "white", "bold")
+    label(0.54, 0.046, "Mean parameter m  •  each peak scaled to one", 11, "white", align="center")
     save("cover")
 
     page(1, "Two independent priors")
@@ -119,39 +136,66 @@ def render(p, data, rows):
     graph.set(xlim=(0, 1), ylim=(0, 1))
     graph.axis("off")
     for x, name, symbol, text, color in (
-        (.268, "MEAN", "m", f"Normal  •  mean {p['m_prior_mean']:g}\nvariance {p['m_prior_variance']:g}", blue),
-        (.732, "PRECISION", "w", f"Gamma  •  shape {p['w_prior_shape']:g}\nrate {p['w_prior_rate']:g}", green),
+        (
+            0.268,
+            "MEAN",
+            "m",
+            f"Normal  •  mean {p['m_prior_mean']:g}\nvariance {p['m_prior_variance']:g}",
+            blue,
+        ),
+        (
+            0.732,
+            "PRECISION",
+            "w",
+            f"Gamma  •  shape {p['w_prior_shape']:g}\nrate {p['w_prior_rate']:g}",
+            green,
+        ),
     ):
-        graph.annotate("", (.5, .376), (x, .54), arrowprops={"arrowstyle": "-|>", "lw": 2.5,
-                       "color": color, "shrinkA": 25, "shrinkB": 25, "mutation_scale": 19})
-        graph.scatter(x, .54, s=2180, color=color)
-        label(x, .54, symbol, 22, "white", "bold", "center")
-        label(x, .737, name, 12, color, "bold", "center")
-        label(x, .665, text, 14, align="center")
-    graph.scatter(.50, .376, s=2300, color=ink)
-    label(.5, .376, r"$y_i$", 21, "white", "bold", "center")
-    label(.5, .268, f"{n} CONDITIONALLY INDEPENDENT READINGS", 12, ink, "bold", "center")
-    label(.5, .196, "Normal  •  mean m  •  variance 1 / w", 15, align="center")
-    label(.5, .08, "Mean field keeps separate factors q(m) and q(w).", 13, green, "bold", "center")
+        graph.annotate(
+            "",
+            (0.5, 0.376),
+            (x, 0.54),
+            arrowprops={
+                "arrowstyle": "-|>",
+                "lw": 2.5,
+                "color": color,
+                "shrinkA": 25,
+                "shrinkB": 25,
+                "mutation_scale": 19,
+            },
+        )
+        graph.scatter(x, 0.54, s=2180, color=color)
+        label(x, 0.54, symbol, 22, "white", "bold", "center")
+        label(x, 0.737, name, 12, color, "bold", "center")
+        label(x, 0.665, text, 14, align="center")
+    graph.scatter(0.50, 0.376, s=2300, color=ink)
+    label(0.5, 0.376, r"$y_i$", 21, "white", "bold", "center")
+    label(0.5, 0.268, f"{n} CONDITIONALLY INDEPENDENT READINGS", 12, ink, "bold", "center")
+    label(0.5, 0.196, "Normal  •  mean m  •  variance 1 / w", 15, align="center")
+    label(0.5, 0.08, "Mean field keeps separate factors q(m) and q(w).", 13, green, "bold", "center")
     save("model")
 
     page(2, "One draw of the sample")
-    ax = fig.add_axes([.135, .31, .81, .40])
+    ax = fig.add_axes([0.135, 0.31, 0.81, 0.40])
     bins = range(math.floor(min(data)), math.ceil(max(data)) + 1)
-    counts, *_ = ax.hist(data, bins=bins, color=blue, rwidth=.91)
+    counts, *_ = ax.hist(data, bins=bins, color=blue, rwidth=0.91)
     ax.plot(data, [-1.4] * n, "|", markersize=10, color=ink, clip_on=False)
     for value, color, style in ((p["data_mean"], rust, "--"), (ybar, green, "-")):
         marker = ax.axvline(value, color=color, lw=2.5, ls=style)
         marker.set_path_effects([patheffects.withStroke(linewidth=4.7, foreground="white")])
-    ax.set(xlabel="Observation", ylabel="Count per unit bin",
-           ylim=(-2.6, max(counts) * 1.09), yticks=range(0, int(max(counts)) + 1, 5))
+    ax.set(
+        xlabel="Observation",
+        ylabel="Count per unit bin",
+        ylim=(-2.6, max(counts) * 1.09),
+        yticks=range(0, int(max(counts)) + 1, 5),
+    )
     for x, name, mean, precision, color in (
-        (.066, "GENERATOR   /   DASHED", p["data_mean"], p["data_precision"], rust),
-        (.55, "SAMPLE   /   SOLID", ybar, 1 / statistics.variance(data), green),
+        (0.066, "GENERATOR   /   DASHED", p["data_mean"], p["data_precision"], rust),
+        (0.55, "SAMPLE   /   SOLID", ybar, 1 / statistics.variance(data), green),
     ):
-        label(x, .178, name, 11, color, "bold")
-        label(x, .12, f"Mean   {mean:.4f}", 14)
-        label(x, .073, f"Precision   {precision:.4f}", 14)
+        label(x, 0.178, name, 11, color, "bold")
+        label(x, 0.12, f"Mean   {mean:.4f}", 14)
+        label(x, 0.073, f"Precision   {precision:.4f}", 14)
     save("sample")
 
     page(3, "What a point estimate misses")
@@ -159,37 +203,47 @@ def render(p, data, rows):
     _, center, variance, *_ = rows[0]
     plugin, extra = rate_parts(data, center, variance, p["w_prior_rate"])
     shape = p["w_prior_shape"] + n / 2
-    label(.065, .762, "Step 1 mean factor  →  step 2 precision", 15)
-    label(.065, .684, f"Gamma shape {shape:g}    /    rate contributions", 12, ink, "bold")
-    ax = fig.add_axes([.067, .53, .865, .105])
+    label(0.065, 0.762, "Step 1 mean factor  →  step 2 precision", 15)
+    label(0.065, 0.684, f"Gamma shape {shape:g}    /    rate contributions", 12, ink, "bold")
+    ax = fig.add_axes([0.067, 0.53, 0.865, 0.105])
     for width, left, color in ((plugin, 0, blue), (extra, plugin, rust)):
         ax.barh([0], [width], left=[left], color=color)
-        ax.text(left + width / 2, 0, f"{width:.2f}", color="white", ha="center",
-                va="center", weight="bold", size=15)
+        ax.text(
+            left + width / 2,
+            0,
+            f"{width:.2f}",
+            color="white",
+            ha="center",
+            va="center",
+            weight="bold",
+            size=15,
+        )
     ax.set_xlim(0, plugin + extra)
     ax.axis("off")
-    label(.065, .475, "Prior rate + half squared residuals", 12, blue, "bold")
-    label(.933, .475, "n × v / 2", 13, rust, "bold", "right")
-    for y, text, value, color in ((.36, "Drop mean uncertainty", shape / plugin, blue),
-                                  (.27, "Include mean uncertainty", shape / (plugin + extra), green)):
-        label(.065, y, text, 15, color, "bold")
-        label(.933, y, f"E[w]  {value:.6f}", 15, color, "bold", "right")
-    label(.065, .151, f"Omitting variance raises this precision by {100 * extra / plugin:.1f}%.", 14)
-    label(.065, .085, "Only this update changes. The input mean stays fixed.", 12)
+    label(0.065, 0.475, "Prior rate + half squared residuals", 12, blue, "bold")
+    label(0.933, 0.475, "n × v / 2", 13, rust, "bold", "right")
+    for y, text, value, color in (
+        (0.36, "Drop mean uncertainty", shape / plugin, blue),
+        (0.27, "Include mean uncertainty", shape / (plugin + extra), green),
+    ):
+        label(0.065, y, text, 15, color, "bold")
+        label(0.933, y, f"E[w]  {value:.6f}", 15, color, "bold", "right")
+    label(0.065, 0.151, f"Omitting variance raises this precision by {100 * extra / plugin:.1f}%.", 14)
+    label(0.065, 0.085, "Only this update changes. The input mean stays fixed.", 12)
     save("variance")
 
     page(4, "Following both messages")
     steps = list(range(1, k + 1))
-    for y, col, name, color, end in ((.551, 1, "MEAN", blue, mu), (.275, 3, "PRECISION", green, w)):
-        label(.065, y + .186, f"{name}    /    final {end:.6f}", 12, color, "bold")
-        ax = fig.add_axes([.15, y, .78, .139])
+    for y, col, name, color, end in ((0.551, 1, "MEAN", blue, mu), (0.275, 3, "PRECISION", green, w)):
+        label(0.065, y + 0.186, f"{name}    /    final {end:.6f}", 12, color, "bold")
+        ax = fig.add_axes([0.15, y, 0.78, 0.139])
         ax.plot(steps, [row[col] for row in rows], "o-", lw=2.3, ms=6, color=color)
-        ax.set(xticks=steps, xlim=(.7, k + .3))
-        ax.set_yticks([-4, -2, 0] if col == 1 else [0, .05, .10, .15])
-        ax.margins(y=.15)
-    label(.54, .192, "Recorded iteration", 12, align="center")
-    label(.065, .121, f"Free energy    {rows[0][-1]:.3f}   →   {f:.3f}", 16, ink, "bold")
-    label(.065, .057, "Endpoint comparison for this run. Late changes round away.", 12)
+        ax.set(xticks=steps, xlim=(0.7, k + 0.3))
+        ax.set_yticks([-4, -2, 0] if col == 1 else [0, 0.05, 0.10, 0.15])
+        ax.margins(y=0.15)
+    label(0.54, 0.192, "Recorded iteration", 12, align="center")
+    label(0.065, 0.121, f"Free energy    {rows[0][-1]:.3f}   →   {f:.3f}", 16, ink, "bold")
+    label(0.065, 0.057, "Endpoint comparison for this run. Late changes round away.", 12)
     save("trajectory")
 
 

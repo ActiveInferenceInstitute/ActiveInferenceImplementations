@@ -6,7 +6,6 @@ import math
 import statistics
 from typing import NamedTuple
 
-
 RADIUS = 10
 INTERVALS = 8192
 REFINED_RADIUS = 12
@@ -25,8 +24,7 @@ def rate_parts(data, mu, variance, prior_rate):
         raise ValueError("Need data, nonnegative variance and positive rate")
     center = statistics.fmean(data)
     scatter = math.fsum((y - center) ** 2 for y in data)
-    return (prior_rate + (scatter + len(data) * (mu - center) ** 2) / 2,
-            len(data) * variance / 2)
+    return (prior_rate + (scatter + len(data) * (mu - center) ** 2) / 2, len(data) * variance / 2)
 
 
 def integrate(p, data, *, radius=RADIUS, intervals=INTERVALS):
@@ -59,14 +57,13 @@ def integrate(p, data, *, radius=RADIUS, intervals=INTERVALS):
         return math.fsum(v * w for v, w in zip(values, weights)) / total
 
     mean = expect(grid)
-    return Reference(mean, expect((x - mean) ** 2 for x in grid),
-                     expect(shape / rate for rate in rates))
+    return Reference(mean, expect((x - mean) ** 2 for x in grid), expect(shape / rate for rate in rates))
 
 
 def checked_reference(p, data):
     reference = integrate(p, data)
     refined = integrate(p, data, radius=REFINED_RADIUS, intervals=2 * INTERVALS)
     drift = max(abs(x - y) for x, y in zip(reference, refined))
-    if drift >= 10.0 ** -CHECK_DIGITS:
+    if drift >= 10.0**-CHECK_DIGITS:
         raise ValueError("Reference changed under quadrature refinement")
     return reference, drift
