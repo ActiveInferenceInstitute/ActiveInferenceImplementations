@@ -37,8 +37,8 @@ CI calls the same arms.
 
 This repository carries a committed [`.aii/`](.aii/README.md) sidecar with curated
 InstituteOS metadata (`aii-sidecar/v1`): category, maturity, ecosystem relations,
-key artifacts, provenance, and portable tasks. It is read by
-[InstituteOS](https://github.com/ActiveInferenceInstitute/InstituteOS) tooling and
-does not affect the project's build or runtime. Regenerating the sidecar docs
+key artifacts, provenance, and portable tasks. The
+[sidecar integration guide](.aii/docs/INTEGRATION.md) explains how InstituteOS
+reads the metadata. The sidecar does not affect the project's build or runtime. Regenerating the sidecar docs
 rewrites only `.aii/README.md`, `.aii/AGENTS.md`, `.aii/docs/README.md`,
 `.aii/docs/AGENTS.md`, and `.aii/docs/INTEGRATION.md`.
