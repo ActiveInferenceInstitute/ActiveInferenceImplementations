@@ -70,3 +70,11 @@ pass. Documentation itself needs no Julia or notebook execution.
 [Reconstruct the second precision message](guides/precision-update.md) and compare the two fitted means with a [numerical reference](manuscript/03_results.md).
 
 [Paper source and template render instructions](manuscript/README.md).
+
+## Why does uncertainty in the mean change precision?
+
+Follow the [Normal model calculation](manuscript/02_methods.md) and split the expected
+squared residual into a squared distance and a variance. Compare the
+[reported precision estimates](manuscript/03_results.md) with and without that
+variance. Omitting a positive contribution reduces the expected residual and can
+overstate precision.
