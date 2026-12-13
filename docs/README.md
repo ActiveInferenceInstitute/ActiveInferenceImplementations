@@ -67,4 +67,6 @@ pass. Documentation itself needs no Julia or notebook execution.
 
 ## Manuscript
 
+[Reconstruct the second precision message](guides/precision-update.md) and compare the two fitted means with a [numerical reference](manuscript/03_results.md).
+
 [Paper source and template render instructions](manuscript/README.md).

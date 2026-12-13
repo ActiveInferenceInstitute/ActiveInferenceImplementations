@@ -6,7 +6,7 @@ defines the arms and `./run.sh --list` prints their current names.
 
 | What you want to verify | Command | Evidence produced |
 | --- | --- | --- |
-| Documentation paths and the gate timing table | `./run.sh docs` | Relative links, anchors, and the generated table agree with their recorded inputs. |
+| Documentation paths and the gate timing table | `./run.sh docs` | Relative links, anchors and the timing table pass checks. The [paper audit](../manuscript/README.md) checks the trajectory, numerical reference and figure hashes. |
 | Source syntax | `./run.sh lint` | Julia and Python parse, JSON inputs load, and the shell launcher passes its syntax check. |
 | Model declarations and notebook source safeguards | `./run.sh test-fast` | Static Julia checks cover the spec reader, seeded data, and notebook API guard. This is the arm selected by `./run.sh` with no arguments. |
 | Native mean-field inference | `./run.sh test` | The full Julia test suite runs the static checks and verifies numerical recovery with RxInfer. |

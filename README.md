@@ -54,7 +54,7 @@ keeps the walkthrough and does not declare a second copy of that model; the
 notebook links to the canonical document, and the file declaring the model is
 validated there.
 
-GNN maintains a [downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/gnn/integration/downstream_adoption.md) for repositories that consume the notation. The guide is on GNN `main`; it is not present at the revision pinned in [`specs/gnn-pin.json`](specs/gnn-pin.json) (v5.0.3), so read it as current upstream guidance rather than as part of the pinned parser.
+The [downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration/downstream_adoption.md) is available at the same GNN v6.0.0 revision as the [parser pin](specs/gnn-pin.json).
 
 ## Prerequisites
 
@@ -112,7 +112,7 @@ local `./run.sh gate` (every arm, failures aggregated):
 ./run.sh lint         # Julia parse, Python compile, JSON validity, shell syntax
 ./run.sh test-fast    # static gates only; no RxInfer, no inference (default arm)
 ./run.sh test         # full suite, includes the static gates
-./run.sh docs         # relative links + the generated gate table
+./run.sh docs         # links, timing table and Normal evidence
 ./run.sh gnn          # GNN conformance against specs/gnn-pin.json
 ./run.sh contract     # Education bundle, using the canonical courses checker
 ./run.sh notebooks    # execute both notebooks into _build/executed
@@ -148,6 +148,8 @@ Two environment notes from running the gates on macOS:
   writes executed copies to `_build/executed/` and preserves the tracked notebooks.
 
 ## Documentation
+
+Use the [worked precision update](docs/guides/precision-update.md) to check the second message by hand. The [illustrated paper](docs/manuscript/README.md) compares the ten-step result with a numerical posterior reference and includes the data needed to redraw each figure.
 
 [docs/README.md](docs/README.md) is the documentation hub, and
 [docs/documentation-index.md](docs/documentation-index.md) is the flat index of

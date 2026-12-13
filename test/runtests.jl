@@ -64,11 +64,30 @@ end
         sample_mean = mean(data)
         sample_precision = 1 / var(data)
 
-        # The mean-field posterior is not the exact Normal-Gamma posterior, so
-        # the tolerances below are loose on purpose: they check the recovery,
-        # not an analytic equality.
+        # Independent priors couple through the likelihood. These loose
+        # tolerances check recovery under a factorized approximation.
         @test isapprox(mean(m_marginals[end]), sample_mean; atol = 0.1)
         @test isapprox(mean(w_marginals[end]), sample_precision; atol = 0.02)
+
+        @testset "mean-field coordinates in recorded order" begin
+            n = length(data)
+            p = PARAMETERS
+            for k in eachindex(m_marginals)
+                m, w = m_marginals[k], w_marginals[k]
+                v = inv(inv(p.m_prior_variance) + n * mean(w))
+                @test var(m) ≈ v
+                @test mean(m) ≈ v * (p.m_prior_mean / p.m_prior_variance + mean(w) * sum(data))
+                @test mean(w)^2 / var(w) ≈ p.w_prior_shape + n / 2
+
+                # The vague initialization precedes the stored trajectory.
+                k == 1 && continue
+                prev = m_marginals[k - 1]
+                residual = sum(y -> (y - mean(prev))^2, data)
+                rate = p.w_prior_rate + (residual + n * var(prev)) / 2
+                @test mean(w) / var(w) ≈ rate
+                @test mean(w) < (p.w_prior_shape + n / 2) / (p.w_prior_rate + residual / 2)
+            end
+        end
 
         # The approximation concentrates on the data as the iterations run.
         @test abs(mean(m_marginals[end]) - sample_mean) <
