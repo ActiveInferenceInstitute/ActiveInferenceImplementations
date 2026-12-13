@@ -9,7 +9,7 @@
 #   ./run.sh lint           # syntax checks (Julia, Python, JSON, shell)
 #   ./run.sh test-fast      # static gates: no RxInfer, no inference
 #   ./run.sh test           # full suite (includes the static gates)
-#   ./run.sh docs           # relative links + generated gate table freshness
+#   ./run.sh docs           # links, timing table and Normal evidence
 #   ./run.sh gnn            # GNN conformance against specs/gnn-pin.json
 #   ./run.sh contract       # canonical Education checker (requires courses checkout)
 #   ./run.sh notebooks      # execute both notebooks into _build/executed
@@ -101,7 +101,7 @@ arm_setup() {
 arm_lint() {
     "$JULIA_BIN" --startup-file=no --history-file=no -e \
         'for f in ARGS; Meta.parseall(read(f, String)); end' \
-        src/spec_reader.jl test/static_tests.jl test/runtests.jl
+        src/spec_reader.jl test/static_tests.jl test/runtests.jl scripts/capture_normal.jl
     local script
     for script in scripts/*.py; do
         "$PYTHON_BIN" -c 'import sys; compile(open(sys.argv[1], encoding="utf-8").read(), sys.argv[1], "exec")' \
@@ -142,6 +142,7 @@ arm_test() {
 arm_docs() {
     "$PYTHON_BIN" scripts/check_docs_links.py
     "$PYTHON_BIN" scripts/measure_gates.py --check
+    "$PYTHON_BIN" scripts/normal_figures.py --check
 }
 
 arm_gnn() {

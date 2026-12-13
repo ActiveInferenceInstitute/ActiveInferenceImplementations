@@ -1,6 +1,6 @@
 # Validation, documentation, and measurement scripts
 
-All four scripts are invoked through [`../run.sh`](../run.sh), so CI and a local
+The gate scripts run through [`../run.sh`](../run.sh), so CI and a local
 run use the same command.
 
 ## `validate_gnn_spec.py`
@@ -69,3 +69,12 @@ Runs every measured arm of `run.sh`, times it, and writes
 environment. `--check` (used by the `docs` arm) only verifies that every arm
 `./run.sh --list` reports has a row; it never runs an arm. No number in that page
 is hand-typed.
+
+## Normal study
+
+- [Capture](capture_normal.jl) reruns the Julia suite and writes observations, iteration moments and version metadata.
+- [Reference](normal_reference.py) evaluates the Gamma rate and integrates the one-dimensional posterior using the Python standard library.
+- [Figures](normal_figures.py) audits the recorded trajectory and hashes in the docs arm. Explicit regeneration needs Matplotlib and NumPy.
+- [Paper](normal_paper.py) stages the template inputs and verifies the finished PDF and HTML using the renderer environment.
+
+Follow the [manuscript guide](../docs/manuscript/README.md) for optional regeneration, assembly and inspection.
