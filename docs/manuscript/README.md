@@ -4,7 +4,7 @@ Follow the [coin lesson](../../RxInfer.jl/00_intro.ipynb) with the [Normal lesso
 
 | Page | Question | Evidence |
 | --- | --- | --- |
-| [1 · Cover](figures/cover.png) | How does the fitted width change? | Ten mean densities scaled to equal peak height. |
+| [1 · Cover](figures/cover.png) | How does the fitted width change? | Ten mean densities scaled to equal peak height, with initial and final standard deviations. |
 | [2 · Model](front_model.md) | Which parameters do observations share? | [GNN priors and likelihood](../../specs/normal_vmp.gnn.md). |
 | [3 · Draw](front_sample.md) | How does this synthetic sample differ from its generator? | [100 observations](figures/sample.csv) in draw order. |
 | [4 · Variance](front_variance.md) | What changes the second precision update? | The first two rows of the [iteration record](figures/iterations.csv). |
