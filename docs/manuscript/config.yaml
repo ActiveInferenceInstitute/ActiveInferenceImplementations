@@ -1,9 +1,18 @@
 paper:
   title: "Executable lessons in probabilistic inference with RxInfer"
-  subtitle: "Teaching conjugacy and mean-field variational message passing"
+  subtitle: "From a conjugate coin to uncertainty in Normal precision"
+  cover:
+    image: figures/cover.png
+    alt: "Ten peak-normalized Normal factors narrow around the inferred mean of minus 4.296."
+  frontmatter:
+    - front_model.md
+    - front_sample.md
+    - front_variance.md
+    - front_trajectory.md
 
 authors:
   - name: "Active Inference Institute"
+    orcid_status: "not applicable to a group author"
 
 publication:
   repository_url: "https://github.com/ActiveInferenceInstitute/ActiveInferenceImplementations"
@@ -29,3 +38,9 @@ render:
     slides: false
     docx: false
     epub: false
+
+rendering:
+  section_breaks: false
+  include_date: false
+  cover_height_fraction: 0.58
+  front_matter_figure_height_fraction: 0.69

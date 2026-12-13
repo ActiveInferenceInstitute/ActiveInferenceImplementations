@@ -61,6 +61,12 @@ added here in the same change that adds it.
 
 ## Manuscript
 
+- [Worked precision update](guides/precision-update.md)
+- [Shared parameters](manuscript/front_model.md)
+- [Synthetic observations](manuscript/front_sample.md)
+- [Mean uncertainty](manuscript/front_variance.md)
+- [Iteration trajectory](manuscript/front_trajectory.md)
+
 - [`manuscript/00_abstract.md`](manuscript/00_abstract.md)
 - [`manuscript/01_introduction.md`](manuscript/01_introduction.md)
 - [`manuscript/02_methods.md`](manuscript/02_methods.md)

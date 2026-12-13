@@ -1,3 +1,5 @@
 # Introduction
 
-A computational lesson benefits from a posterior that the learner can reconstruct independently. The first notebook provides that baseline by estimating a single Bernoulli parameter with a Beta prior, then showing how evidence combines through individual messages [@coin]. The second notebook changes the inference problem: mean and precision of a Normal model are estimated under a mean-field approximation [@vmp]. Together the lessons isolate the role of conjugacy and the work required by an iterative approximation.
+A coin offers a useful first check on inference by messages. Given $s$ heads in $n$ independent trials with a $\mathrm{Beta}(a,b)$ prior, multiplying the individual likelihoods produces $\mathrm{Beta}(a+s,b+n-s)$ [@coin]. Both counts enter directly. What replaces a count when each observation depends on two unknown quantities?
+
+In the second lesson each observation informs both a mean and a precision [@vmp]. Estimating the precision requires an expected squared residual. Computing the residual only at the estimated mean removes a contribution that can be large early in inference. The opening graphics trace this effect from the generative model through a recorded run.
