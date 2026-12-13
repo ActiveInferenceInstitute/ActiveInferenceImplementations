@@ -1,5 +1,9 @@
 # Executable lessons in probabilistic inference with RxInfer
 
+**Daniel Ari Friedman**
+
+Active Inference Institute
+
 Follow the [coin lesson](../../RxInfer.jl/00_intro.ipynb) with the [Normal lesson](../../RxInfer.jl/01_message_passing.ipynb). Use the [worked exercise](../guides/precision-update.md) to predict what happens when an update drops mean uncertainty.
 
 | Page | Question | Evidence |
