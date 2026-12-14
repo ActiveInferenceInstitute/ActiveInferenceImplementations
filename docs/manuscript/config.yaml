@@ -33,6 +33,8 @@ keywords:
 manuscript_dir: "docs/manuscript"
 
 render:
+  html:
+    asset_mode: local
   formats:
     pdf: true
     html: true
