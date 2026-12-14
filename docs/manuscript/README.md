@@ -59,3 +59,17 @@ cd "$source_root"
 In the separate checkout at `$source_checkout`, inspect `output/pdf/ActiveInferenceImplementations_combined.pdf`, `output/web/index.html` and `output/reports/`. The verifier checks the validation verdict, numerical record, decoded pixels on pages 1–5 and corresponding web assets. Check the text layout and captions visually before sharing.
 
 [Documentation hub](../README.md)
+
+## Reading the equations offline
+
+Keep the full `output/web/` directory together. Serve it on the loopback
+interface to load the locally bundled MathJax scripts and fonts, then open
+[the local edition](http://127.0.0.1:8000/) in a browser.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory output/web
+```
+
+The PDF and HTML use the same numbered displays. To cite a particular
+formula, use the stable `eq:` identifier on its Markdown display. The
+printed number can change when a section moves.
