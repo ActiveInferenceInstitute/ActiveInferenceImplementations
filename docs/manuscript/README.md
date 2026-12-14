@@ -50,6 +50,7 @@ git clone --no-checkout --no-hardlinks "$source_root" "$source_checkout"
 git -C "$source_checkout" checkout --detach "$revision"
 uv run --no-sync python "$source_checkout/scripts/normal_paper.py" stage
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project "working/$project"
+uv run --no-sync python "$source_checkout/scripts/normal_paper.py" fonts
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project "working/$project"
 uv run --no-sync python "$source_checkout/scripts/normal_paper.py" verify
 cd "$source_root"
@@ -60,6 +61,10 @@ In the separate checkout at `$source_checkout`, inspect `output/pdf/ActiveInfere
 [Documentation hub](../README.md)
 
 ## Reading the equations offline
+
+Before validation, the `fonts` step resolves optional symbols such as
+calligraphic letters relative to the HTML page. The final check rejects
+unresolved paths.
 
 The renderer installs local math assets beneath its project directory. Stage
 the committed revision inside the template checkout as shown above. A
