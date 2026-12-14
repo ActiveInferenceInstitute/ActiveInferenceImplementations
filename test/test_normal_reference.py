@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 try:
     from normal_figures import DATA, PAGES, PAPER, audit, evidence, manifest
-    from normal_paper import calculate
+    from normal_paper import calculate, resolve_dynamic_fonts
     from normal_reference import integrate, rate_parts
 finally:
     sys.path.pop(0)
@@ -84,3 +84,12 @@ class TestNormalReference(unittest.TestCase):
         self.assertEqual(pages, [f"front_{name}.md" for name in PAGES[1:]])
         for page, name in zip(pages, PAGES[1:]):
             self.assertIn(f"(figures/{name}.png)", (PAPER / page).read_text())
+
+    def test_dynamic_math_fonts_use_the_page_as_origin(self):
+        original = 'dynamicPrefix: "assets/mathjax-4.0.0/newcm/chtml/dynamic"'
+        expected = 'dynamicPrefix: new URL("assets/mathjax-4.0.0/newcm/chtml/dynamic", document.baseURI).href'
+        self.assertEqual(resolve_dynamic_fonts(original), expected)
+        self.assertEqual(resolve_dynamic_fonts(expected), expected)
+        for invalid in ("", original + original, original + expected, original.replace("assets/", "https://")):
+            with self.assertRaises(ValueError):
+                resolve_dynamic_fonts(invalid)

@@ -119,7 +119,31 @@ class Web(HTMLParser):
             self.images.append((OUTPUT / "web" / unquote(image["src"])).read_bytes())
 
 
+def resolve_dynamic_fonts(html):
+    """Keep optional glyph modules beside the web edition when MathJax loads them."""
+    path = '"assets/mathjax-4.0.0/newcm/chtml/dynamic"'
+    old = f"dynamicPrefix: {path}"
+    new = f"dynamicPrefix: new URL({path}, document.baseURI).href"
+    if html.count(old) + html.count(new) != 1:
+        raise ValueError("Expected one local MathJax dynamic font setting")
+    return html.replace(old, new)
+
+
+def web_fonts(*, write):
+    root = OUTPUT / "web"
+    if not (root / "index.html").is_file():
+        raise ValueError("Render the web edition before checking font paths")
+    for page in root.glob("*.html"):
+        original = page.read_text(encoding="utf-8")
+        updated = resolve_dynamic_fonts(original)
+        if original != updated:
+            if not write:
+                raise ValueError(f"Unresolved dynamic fonts in {page.name}")
+            page.write_text(updated, encoding="utf-8")
+
+
 def verify():
+    web_fonts(write=False)
     from PIL import Image
     from pypdf import PdfReader
 
@@ -155,11 +179,13 @@ def verify():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", choices=("stage", "verify"))
+    parser.add_argument("task", choices=("stage", "fonts", "verify"))
     task = parser.parse_args().task
     if (DATA / "SHA256SUMS").read_text() != manifest():
         raise SystemExit("Run ./run.sh docs and review changed inputs first")
     if task == "stage":
         stage()
+    elif task == "fonts":
+        web_fonts(write=True)
     else:
         verify()
