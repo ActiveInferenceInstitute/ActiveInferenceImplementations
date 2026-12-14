@@ -1,20 +1,13 @@
 {
-  "schema": "aii-host-skill-bundle/v1",
+  "host_baseline": "53b012e52650485a08b69fdd687fe1bcbfaa357e",
   "host_repository": "ActiveInferenceInstitute/ActiveInferenceImplementations",
-  "host_baseline": "e41ca6b804c6924629a38d974f16aff8c3fd4ad0",
-  "skills_source": {
-    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
-    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
-  },
+  "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
     "aii-choose-learning-path",
     "aii-compare-inference",
     "aii-validate-gnn"
   ],
   "selection": {
-    "repository": "ActiveInferenceInstitute/ActiveInferenceImplementations",
-    "revision": "98e83b36d605f3252088a32b5db29baccebc3c0e",
-    "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceImplementations/blob/98e83b36d605f3252088a32b5db29baccebc3c0e/RxInfer.jl/README.md",
     "direct_skills": [
       "aii-choose-learning-path",
       "aii-compare-inference"
@@ -22,19 +15,26 @@
     "prerequisite_skills": [
       "aii-validate-gnn"
     ],
+    "repository": "ActiveInferenceInstitute/ActiveInferenceImplementations",
+    "revision": "98e83b36d605f3252088a32b5db29baccebc3c0e",
     "routes": [
       {
-        "route_id": "repo-563844753",
+        "qualification": "reference",
         "revision": "98e83b36d605f3252088a32b5db29baccebc3c0e",
-        "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceImplementations/blob/98e83b36d605f3252088a32b5db29baccebc3c0e/RxInfer.jl/README.md",
+        "route_id": "repo-563844753",
+        "run_ids": [],
         "runtime": null,
         "skills": [
           "aii-choose-learning-path",
           "aii-compare-inference"
         ],
-        "qualification": "reference",
-        "run_ids": []
+        "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceImplementations/blob/98e83b36d605f3252088a32b5db29baccebc3c0e/RxInfer.jl/README.md"
       }
-    ]
+    ],
+    "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceImplementations/blob/98e83b36d605f3252088a32b5db29baccebc3c0e/RxInfer.jl/README.md"
+  },
+  "skills_source": {
+    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
