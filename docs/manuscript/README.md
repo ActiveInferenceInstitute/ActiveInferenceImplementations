@@ -37,9 +37,6 @@ Begin in a clean checkout with Git, uv, Node.js and npm, Pandoc, pandoc-crossref
 project=ActiveInferenceImplementations
 source_root="$(pwd -P)"
 revision="$(git rev-parse HEAD)"
-source_checkout="$(mktemp -d)/$project"
-git clone --no-checkout --no-hardlinks "$source_root" "$source_checkout"
-git -C "$source_checkout" checkout --detach "$revision"
 renderer_checkout="$(mktemp -d)/template"
 git clone --filter=blob:none --no-checkout https://github.com/docxology/template.git "$renderer_checkout"
 git -C "$renderer_checkout" sparse-checkout set infrastructure scripts projects
@@ -48,7 +45,9 @@ cd "$renderer_checkout"
 uv sync --locked
 npm ci --ignore-scripts --no-audit --no-fund
 mkdir -p projects/working
-ln -s "$source_checkout" "projects/working/$project"
+source_checkout="$renderer_checkout/projects/working/$project"
+git clone --no-checkout --no-hardlinks "$source_root" "$source_checkout"
+git -C "$source_checkout" checkout --detach "$revision"
 uv run --no-sync python "$source_checkout/scripts/normal_paper.py" stage
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project "working/$project"
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project "working/$project"
@@ -62,12 +61,15 @@ In the separate checkout at `$source_checkout`, inspect `output/pdf/ActiveInfere
 
 ## Reading the equations offline
 
-Keep the full `output/web/` directory together. Serve it on the loopback
+The renderer installs local math assets beneath its project directory. Stage
+the committed revision inside the template checkout as shown above. A
+symbolic link to a source directory outside that checkout fails the asset
+path check. Keep the full `output/web/` directory together. Serve it on the loopback
 interface to load the locally bundled MathJax scripts and fonts, then open
 [the local edition](http://127.0.0.1:8000/) in a browser.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory output/web
+python3 -m http.server 8000 --bind 127.0.0.1 --directory "$source_checkout/output/web"
 ```
 
 The PDF and HTML use the same numbered displays. To cite a particular
