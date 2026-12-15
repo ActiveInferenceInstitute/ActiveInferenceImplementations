@@ -1,5 +1,5 @@
 {
-  "host_baseline": "5a0d4d3363a0c1f1363c8d9e681fb63379613738",
+  "host_baseline": "4be7f1f3744ba5ee6066dd8fda847565b71b3d43",
   "host_repository": "ActiveInferenceInstitute/ActiveInferenceImplementations",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -34,7 +34,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceImplementations/blob/98e83b36d605f3252088a32b5db29baccebc3c0e/RxInfer.jl/README.md"
   },
   "skills_source": {
-    "commit": "5e8317002b02f17a1f5b97f458027e85953b4a7d",
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
