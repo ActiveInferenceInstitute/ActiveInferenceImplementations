@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/ActiveInferenceImplementations",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "README.md",
+    "Project.toml",
+    "test/runtests.jl"
+  ],
+  "rationale": "The calendar label identifies the comparison suite and its Python and Julia environments."
+}
