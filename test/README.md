@@ -33,10 +33,11 @@ CI runs `./run.sh test` on Julia 1.13 in
 local default and is covered by the full run.
 
 `runtests.jl` includes the static declaration, exact-integer, seeded-data, and
-retired-API-token checks, then runs an independent mean-field VMP model and
-checks recovered statistics and free energy. Canonical-document signposts are
-checked by the Python validator. Neither Julia suite executes a notebook or
-compares its retained posterior outputs.
+retired-API-token checks, then reruns the Normal tutorial's inference and
+checks recovered statistics and free energy. It admits only the recognized
+sampling, model, and inference forms; it does not run the notebook as a whole,
+read its retained posterior outputs, or modify it. Canonical-document signposts
+are checked by the Python validator.
 
 To exercise the Python files against already-prepared runtimes:
 
@@ -56,4 +57,19 @@ The measured pass counts and wall times are in
 
 ## Normal accuracy checks
 
-The Julia suite verifies the Normal mean and variance, Gamma shape, and the Gamma rate supplied by the previous mean factor. [Python regressions](test_normal_reference.py) independently exercise the residual identity, an omitted uncertainty term, malformed rows, quadrature symmetry and refinement, and opening page order. They use the standard library and run with the GNN arm. See the [worked example](../docs/guides/precision-update.md) to reconstruct the second message.
+The full suite compares every sweep of a fresh run of `01_message_passing.ipynb`'s
+Normal inference with the [independent Python recurrence](../scripts/normal_vmp_reference.py),
+including the first precision update from the vague mean marginal. The reference
+uses the declared seed, priors, initialization, and iteration count independently
+of the notebook. Notebook-only changes to the seed or Gamma prior must diverge. Mean,
+variance, and expected precision use relative tolerance `1e-9`; only the mean
+has an absolute tolerance (`1e-13`). The comparison locates the first mismatch:
+step 1 when one observation is removed, or step 2 when the precision message
+omits uncertainty. The suite also checks the Gamma shape. Use `PYTHON_BIN` to
+select the interpreter; the reference needs only the standard library.
+
+Separate [Python regressions](test_normal_reference.py) exercise the residual
+identity, an omitted uncertainty term, malformed archived rows, quadrature
+symmetry and refinement, and opening page order. They use the standard library
+and run with the GNN arm. See the [worked example](../docs/guides/precision-update.md)
+to reconstruct the second message.
