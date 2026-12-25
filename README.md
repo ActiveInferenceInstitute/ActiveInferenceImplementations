@@ -54,7 +54,7 @@ keeps the walkthrough and does not declare a second copy of that model; the
 notebook links to the canonical document, and the file declaring the model is
 validated there.
 
-The [downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration/downstream_adoption.md) is available at the same GNN v6.0.0 revision as the [parser pin](specs/gnn-pin.json).
+The [downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4/docs/gnn/integration/downstream_adoption.md) is available at the same GNN v6.0.0 revision as the [parser pin](specs/gnn-pin.json).
 
 ## Prerequisites
 

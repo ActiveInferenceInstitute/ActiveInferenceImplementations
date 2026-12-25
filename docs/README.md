@@ -44,7 +44,7 @@ measuring host and the per-arm results.
 - [`../specs/README.md`](../specs/README.md) — the GNN document and the pin.
 - [`../specs/gnn-pin.json`](../specs/gnn-pin.json) — the canonical pin record,
   schema `gnn-importer-pin/v1` (tag `v6.0.0`, commit
-  `574a43ed25670d52e1e6c0a8418ab25cb2f47041`).
+  `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`).
 - [`../.github/GNN.md`](../.github/GNN.md) — what the conformance job parses.
 - [`../src/README.md`](../src/README.md) — the dependency-free Julia spec reader.
 - [`../scripts/README.md`](../scripts/README.md) — validation, documentation and
