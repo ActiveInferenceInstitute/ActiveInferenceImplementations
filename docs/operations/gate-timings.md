@@ -13,7 +13,7 @@ the entry point. An arm passed to `--skip` keeps its row with status
 Refresh it with:
 
 ```sh
-python3 scripts/measure_gates.py --skip notebooks
+python3 scripts/measure_gates.py
 ```
 
 The pre-change baseline those arms replaced is recorded in
@@ -23,24 +23,24 @@ The pre-change baseline those arms replaced is recorded in
 
 | Item | Value |
 | --- | --- |
-| Commit | 5d23d33 |
-| Measured | 2026-12-09 22:22 UTC |
-| Host | macOS-27.2.1-arm64-arm-64bit-Mach-O |
+| Commit | f390d3f |
+| Measured | 2026-12-25 22:40 UTC |
+| Host | Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39 |
 | Julia | julia version 1.13.4 |
-| Python | Python 3.14.10 |
-| uv | uv 0.13.13 (Homebrew 2026-12-04 aarch64-apple-darwin) |
+| Python | Python 3.13.18 |
+| uv | uv 0.13.7 (x86_64-unknown-linux-gnu) |
 
 ## Arms
 
 | Arm | Command | Status | Wall time (s) | Result |
 | --- | --- | --- | --- | --- |
 | `lint` | `./run.sh lint` | pass | 0.4 | ok |
-| `test-fast` | `./run.sh test-fast` | pass | 2.5 | 452 pass |
-| `test` | `./run.sh test` | pass | 12.0 | 460 pass |
-| `docs` | `./run.sh docs` | pass | 1.5 | ok |
-| `gnn` | `./run.sh gnn` | pass | 10.0 | gnn 6.0.0 (pin 574a43ed2567) |
-| `contract` | `./run.sh contract` | pass | 0.9 | ok |
-| `notebooks` | `./run.sh notebooks` | skipped | - | not measured, needs Jupyter |
+| `test-fast` | `./run.sh test-fast` | pass | 3.6 | 452 pass |
+| `test` | `./run.sh test` | pass | 8.3 | 508 pass |
+| `docs` | `./run.sh docs` | pass | 0.3 | ok |
+| `gnn` | `./run.sh gnn` | pass | 2.4 | gnn 6.0.0 (pin fe5f9cc0d717) |
+| `contract` | `./run.sh contract` | pass | 0.1 | ok |
+| `notebooks` | `./run.sh notebooks` | pass | 59.3 | 2 notebooks executed |
 
 ## Not measured
 
