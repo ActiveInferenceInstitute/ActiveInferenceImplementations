@@ -36,6 +36,8 @@ reproducibility, and builds on the previous one.
 | --- | --- |
 | [specs/normal_vmp.gnn.md](specs/normal_vmp.gnn.md) | Generalized Notation Notation (GNN) document declaring the mean-field VMP model: the single source of truth for the priors, the data statistics, the observation count, the iteration count, and the seed |
 | [specs/gnn-pin.json](specs/gnn-pin.json) | The upstream GNN revision the document is validated against (tag, commit, and SHA-256 digests of the parser files) |
+| [specs/gnn-runtime-requirements.txt](specs/gnn-runtime-requirements.txt) | Exact versions and hashes of the helper dependencies installed with the pinned parser |
+| [specs/notebook-runtime-requirements.txt](specs/notebook-runtime-requirements.txt) | Hash-locked `nbconvert` and dependencies for headless execution |
 | [src/spec_reader.jl](src/spec_reader.jl) | Dependency-free reader of the committed GNN document, used by the notebook, the test suite, and the validation gate |
 | [scripts/validate_gnn_spec.py](scripts/validate_gnn_spec.py) | Validation gate: parses the document with the pinned GNN parser and compares the three readers of the declarations |
 | [scripts/gnn_parser_probe.py](scripts/gnn_parser_probe.py) | The pinned-parser probe run in a subprocess by the validation gate |
@@ -76,28 +78,18 @@ cd ActiveInferenceImplementations
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
 ```
 
-Register the kernel the notebooks declare, once per machine:
-
-```julia
-using Pkg
-Pkg.add("IJulia")
-using IJulia
-IJulia.installkernel("julia-1.13", "--project=@.", specname="julia-1.13")
-```
-
-The `specname` argument keeps the installed kernelspec named exactly
-`julia-1.13`, which is what the notebooks request; without it IJulia appends the
-Julia version to the kernel name (`julia-1.13-1.13`). The `--project=@.` option
-keeps the repository's `Project.toml` active inside the kernel, so the
-notebooks run against the committed environment. Then launch
-Jupyter from the repository root and open the notebooks under `RxInfer.jl/`:
+Provision the hash-locked Python runtime and the checkout-local IJulia 1.34.4
+kernel with `./run.sh setup`. The `julia-1.13` kernelspec lives in
+`_build/jupyter`, and `--project=@.` selects the committed `Project.toml`.
+Run the following from this repository's root to use the kernel in JupyterLab:
 
 ```sh
-julia -e 'using IJulia; jupyterlab()'
+./run.sh setup
+JUPYTER_PATH="$PWD/_build/jupyter${JUPYTER_PATH:+:$JUPYTER_PATH}" jupyter lab
 ```
 
-Each notebook is designed to run top to bottom with a fresh kernel. No
-environment variables or configuration are required.
+Open the notebooks under `RxInfer.jl/`. The headless `./run.sh notebooks` arm
+selects this checkout's kernel automatically.
 
 ## Verification
 

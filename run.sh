@@ -20,8 +20,8 @@
 # $GNN_ROOT checkout run with ${GNN_PYTHON:-python3}, or a runtime it provisions
 # from the pin into `_build/gnn-runtime` with `uv`.
 #
-# The notebooks arm uses `_build/notebook-runtime/bin/python` when present,
-# otherwise $AII_NOTEBOOK_PYTHON, otherwise `python3`.
+# The notebooks arm requires the hash-verified runtime provisioned by setup
+# in `_build/notebook-runtime`.
 
 set -euo pipefail
 
@@ -29,6 +29,10 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 ROOT=$(pwd)
 BUILD="$ROOT/_build"
 GNN_PIN="specs/gnn-pin.json"
+GNN_REQUIREMENTS="specs/gnn-runtime-requirements.txt"
+NOTEBOOK_REQUIREMENTS="specs/notebook-runtime-requirements.txt"
+NOTEBOOK_RUNTIME="$BUILD/notebook-runtime"
+IJULIA_VERSION="1.34.4"
 
 JULIA_BIN=${JULIA_BIN:-julia}
 PYTHON_BIN=${PYTHON_BIN:-python3}
@@ -48,9 +52,12 @@ pin_field() {
 
 gnn_runtime() {
     local runtime="$BUILD/gnn-runtime"
-    local commit
+    local commit fingerprint
     commit=$(pin_field commit)
-    if [ -x "$runtime/bin/python" ] && [ "$(cat "$runtime/.pin-commit" 2>/dev/null || true)" = "$commit" ]; then
+    fingerprint=$("$PYTHON_BIN" -c \
+        'import hashlib, sys; print(sys.argv[1] + ":" + hashlib.sha256(open(sys.argv[2], "rb").read()).hexdigest())' \
+        "$commit" "$GNN_REQUIREMENTS")
+    if [ -x "$runtime/bin/python" ] && [ "$(cat "$runtime/.pin-commit" 2>/dev/null || true)" = "$fingerprint" ]; then
         printf '%s\n' "$runtime/bin/python"
         return 0
     fi
@@ -61,41 +68,71 @@ gnn_runtime() {
     local repository
     repository=$(pin_field repository)
     mkdir -p "$BUILD"
-    # The pin is the only source of the revision: a bump re-points the install.
+    # The pin and the pinned helper requirements together identify the runtime.
     uv python install 3.12 >/dev/null
     uv venv --clear --python 3.12 "$runtime" >/dev/null
-    uv pip install --python "$runtime/bin/python" \
+    uv pip install --python "$runtime/bin/python" --link-mode=copy \
+        --require-hashes -r "$GNN_REQUIREMENTS" >/dev/null
+    uv pip install --python "$runtime/bin/python" --link-mode=copy --no-deps \
         "generalized-notation-notation @ git+${repository}@${commit}" >/dev/null
-    printf '%s\n' "$commit" > "$runtime/.pin-commit"
+    printf '%s\n' "$fingerprint" > "$runtime/.pin-commit"
     printf '%s\n' "$runtime/bin/python"
 }
 
-notebook_python() {
-    if [ -x "$BUILD/notebook-runtime/bin/python" ]; then
-        printf '%s\n' "$BUILD/notebook-runtime/bin/python"
-    else
-        printf '%s\n' "${AII_NOTEBOOK_PYTHON:-$PYTHON_BIN}"
-    fi
+notebook_requirements_fingerprint() {
+    "$PYTHON_BIN" -c \
+        'import hashlib, sys; print(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest())' \
+        "$NOTEBOOK_REQUIREMENTS"
+}
+
+notebook_runtime_ready() {
+    [ -x "$NOTEBOOK_RUNTIME/bin/python" ] &&
+        [ -r "$NOTEBOOK_RUNTIME/.requirements.sha256" ] &&
+        [ "$(<"$NOTEBOOK_RUNTIME/.requirements.sha256")" = "$1" ]
 }
 
 arm_setup() {
-    "$JULIA_BIN" --project=. -e 'using Pkg; Pkg.instantiate()'
-    mkdir -p "$BUILD"
-    if [ ! -x "$BUILD/notebook-runtime/bin/python" ]; then
+    local fingerprint
+    fingerprint=$(notebook_requirements_fingerprint)
+    if ! notebook_runtime_ready "$fingerprint"; then
         command -v uv >/dev/null 2>&1 || {
             echo "setup: uv is required to provision the notebook runtime" >&2
             return 2
         }
-        uv venv --clear --python 3.12 "$BUILD/notebook-runtime" >/dev/null
-        uv pip install --python "$BUILD/notebook-runtime/bin/python" nbconvert >/dev/null
+        mkdir -p "$BUILD"
+        uv venv --clear --python 3.12 "$NOTEBOOK_RUNTIME" >/dev/null
+        # Resolve dependencies during installation so an incomplete lock cannot
+        # pass. Wheels avoid fetching unhashed build dependencies for sdists.
+        if ! uv pip install --python "$NOTEBOOK_RUNTIME/bin/python" \
+            --require-hashes --only-binary :all: -r "$NOTEBOOK_REQUIREMENTS" >/dev/null; then
+            echo "setup: could not install the hash-verified notebook runtime; see docs/guides/notebooks.md for the complete lock requirements" >&2
+            return 2
+        fi
+        printf '%s\n' "$fingerprint" > "$NOTEBOOK_RUNTIME/.requirements.sha256"
     fi
-    if ! "$JULIA_BIN" --startup-file=no -e 'using IJulia' >/dev/null 2>&1; then
-        "$JULIA_BIN" -e 'using Pkg; Pkg.add("IJulia")'
+    "$JULIA_BIN" --project=. -e 'using Pkg; Pkg.instantiate()'
+    # Never install the notebook kernel in the scientific project, even if
+    # the caller selected that project through JULIA_PROJECT.
+    local -x JUPYTER_DATA_DIR="$BUILD/jupyter"
+    local kernel_project="$BUILD/ijulia"
+    local -x JULIA_LOAD_PATH="@:@stdlib"
+    mkdir -p "$kernel_project"
+    if ! "$JULIA_BIN" --startup-file=no --project="$kernel_project" -e \
+        'using IJulia; exit(pkgversion(IJulia) == VersionNumber(only(ARGS)) ? 0 : 1)' \
+        "$IJULIA_VERSION" >/dev/null 2>&1; then
+        "$JULIA_BIN" --startup-file=no --project="$kernel_project" -e \
+            'using Pkg; Pkg.add(PackageSpec(name="IJulia", version=VersionNumber(only(ARGS))))' \
+            "$IJULIA_VERSION"
     fi
     # `specname` keeps the kernelspec exactly `julia-1.13`, which is what the
     # notebooks request; `--project=@.` keeps this repository's Project.toml.
-    "$JULIA_BIN" --startup-file=no -e \
-        'using IJulia; IJulia.installkernel("julia-1.13", "--project=@.", specname="julia-1.13")'
+    "$JULIA_BIN" --startup-file=no --project="$kernel_project" -e \
+        'using IJulia; @assert pkgversion(IJulia) == VersionNumber(only(ARGS));
+         kernel_env = dirname(Base.active_project());
+         load_path = join(["@", kernel_env, "@stdlib"], Sys.iswindows() ? ";" : ":");
+         IJulia.installkernel("julia-1.13", "--project=@.", specname="julia-1.13",
+                              env=Dict("JULIA_LOAD_PATH" => load_path))' \
+        "$IJULIA_VERSION"
 }
 
 arm_lint() {
@@ -174,14 +211,25 @@ arm_contract() {
 }
 
 arm_notebooks() {
+    local fingerprint
+    fingerprint=$(notebook_requirements_fingerprint)
+    if ! notebook_runtime_ready "$fingerprint"; then
+        echo "notebooks: no hash-verified runtime for $NOTEBOOK_REQUIREMENTS; run ./run.sh setup" >&2
+        return 2
+    fi
     # macOS: FFMPEG_jll (loaded by Plots) needs libssl.3 through
     # DYLD_FALLBACK_LIBRARY_PATH; see the environment note in README.md. The
     # directory is absent on Linux, so CI is unaffected.
     if [ -d /opt/homebrew/opt/openssl@3/lib ]; then
         export DYLD_FALLBACK_LIBRARY_PATH="/opt/homebrew/opt/openssl@3/lib:/usr/lib${DYLD_FALLBACK_LIBRARY_PATH:+:$DYLD_FALLBACK_LIBRARY_PATH}"
     fi
+    if [ ! -s "$BUILD/jupyter/kernels/julia-1.13/kernel.json" ]; then
+        echo "notebooks: missing checkout-local Julia kernel; run ./run.sh setup" >&2
+        return 2
+    fi
+    local -x JUPYTER_PATH="$BUILD/jupyter${JUPYTER_PATH:+:$JUPYTER_PATH}"
     mkdir -p "$BUILD/executed"
-    "$(notebook_python)" -m nbconvert --to notebook --execute \
+    "$NOTEBOOK_RUNTIME/bin/python" -I -m nbconvert --to notebook --execute \
         --ExecutePreprocessor.timeout=1800 \
         --output-dir "$BUILD/executed" "${NOTEBOOKS[@]}"
 }

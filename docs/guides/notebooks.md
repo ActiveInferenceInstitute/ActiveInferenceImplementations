@@ -59,22 +59,18 @@ From the repository root:
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
 ```
 
-Register the IJulia kernel the notebooks declare, once per machine (`./run.sh
-setup` does this and instantiates the environment):
+Provision the hash-locked Python runtime and the checkout-local IJulia 1.34.4
+kernel with `./run.sh setup`. The `julia-1.13` kernelspec lives in
+`_build/jupyter`, and `--project=@.` selects the committed `Project.toml`.
+Run the following from this repository's root to use the kernel in JupyterLab:
 
-```julia
-using Pkg
-Pkg.add("IJulia")
-using IJulia
-IJulia.installkernel("julia-1.13", "--project=@.", specname="julia-1.13")
+```sh
+./run.sh setup
+JUPYTER_PATH="$PWD/_build/jupyter${JUPYTER_PATH:+:$JUPYTER_PATH}" jupyter lab
 ```
 
-The `specname` argument keeps the kernelspec named exactly `julia-1.13`, which is
-what the notebooks request; without it IJulia appends the Julia version
-(`julia-1.13-1.13`). `--project=@.` keeps the committed `Project.toml` active
-inside the kernel. Then launch Jupyter from the repository root and open the
-notebooks under `RxInfer.jl/`. No environment variables or configuration are
-required for the notebooks themselves.
+Open the notebooks under `RxInfer.jl/`. The headless `./run.sh notebooks` arm
+selects this checkout's kernel automatically.
 
 Run `./run.sh notebooks` for headless execution with `nbconvert --execute`.
 The [CI workflow](../../.github/workflows/ci.yml) selects this command on Julia
@@ -82,6 +78,38 @@ The [CI workflow](../../.github/workflows/ci.yml) selects this command on Julia
 `./run.sh test-fast` checks the notebook sources without starting a kernel.
 See [verification and gate operations](../operations/README.md) for the scope
 of each check.
+
+### Headless Python requirements
+
+`./run.sh setup` installs Python 3.12 packages into `_build/notebook-runtime`
+using only wheels and requiring SHA-256 hashes for `nbconvert` and every
+dependency. `./run.sh notebooks` will not use an incomplete or stale
+installation, or fall back to a system Python.
+
+[`specs/notebook-runtime-requirements.txt`](../../specs/notebook-runtime-requirements.txt)
+pins `nbconvert==7.18.0` and its transitive dependencies. Setup takes only
+hash-verified wheels and provisions IJulia 1.34.4 in `_build/ijulia`, separate
+from the notebook project. The registered kernel uses that environment for
+IJulia and `--project=@.` for notebook packages. Rerun setup after moving the
+checkout. Interactive Jupyter is independent of the Python environment.
+
+To prepare the lock separately, resolve the existing direct pin against the
+[official PyPI Simple index](https://pypi.org/simple/) using the repository's
+uv version. Generate a candidate outside the tracked requirements file:
+
+```sh
+printf '%s\n' 'nbconvert==7.18.0' |
+  uv pip compile --python-version 3.12 --universal --generate-hashes \
+    --only-binary :all: --default-index https://pypi.org/simple \
+    --output-file notebook-runtime-resolved.txt -
+```
+
+Review the exact versions, markers, and wheel hashes against each pinned
+release's PyPI record (`https://pypi.org/pypi/<project>/<version>/json`,
+`urls[].digests.sha256`). Include compatible wheels for Linux CI and macOS.
+Keep the existing `nbconvert` version and SHA-256 allowlist; if the candidate
+requires an artifact outside it, stop. Put the reviewed dependency pins and
+hashes in `specs/notebook-runtime-requirements.txt` before running setup.
 
 ## Outputs and git
 

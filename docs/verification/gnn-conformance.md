@@ -12,10 +12,14 @@ document and its readers agree.
 [`../specs/gnn-pin.json`](../../specs/gnn-pin.json) is the canonical pin record,
 schema `gnn-importer-pin/v1`. It records the
 repository, tag `v6.0.0`, commit `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`,
-GNN language version, recording date, and the SHA-256 digests of five parser
+GNN language version, recording date, and the SHA-256 digests of six parser
 files. The validator reads these exact filenames; it does not enumerate the
 directory. Bumping the pin is a deliberate paired change: update the commit and
-the parser digests together, then re-run the gate.
+the parser digests together, then re-run the gate. The isolated parser runtime
+installs those exact helper dependencies from
+[`specs/gnn-runtime-requirements.txt`](../../specs/gnn-runtime-requirements.txt)
+under `--require-hashes`; the parser distribution itself is installed with
+`--no-deps`.
 
 [`../.github/GNN.md`](../../.github/GNN.md) is the short pointer: it names the pin
 file, the revision, the job, and what the job parses. This page is the long form.
@@ -92,7 +96,8 @@ The gate also needs Julia for the independent reader. CI provisions Python
    pinned commit and digest-verified;
 3. no override — a runtime provisioned from the pin into
    `_build/gnn-runtime` with `uv` (network access on the first run, cached
-   afterwards under the pin's commit).
+   afterwards by the parser commit and the SHA-256 digest of the runtime
+   requirements file).
 
 ```sh
 ./run.sh gnn
@@ -120,8 +125,11 @@ The job key is `gate`; its display name is
 `gates (julia 1.13, python 3.12)`, and both live in
 [`../.github/workflows/ci.yml`](../../.github/workflows/ci.yml). The workflow does
 not use the `ActiveInferenceInstitute/.github` composite action; it pins
-`astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e` and relies on
-[`../uv.toml`](../../uv.toml) (`required-version = "==0.13.7"`). It then calls
+`astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951` with uv `0.13.7`
+and relies on [`../uv.toml`](../../uv.toml) (`required-version = ">=0.13.7,<0.15"`).
+Notebook execution uses the pinned `nbconvert==7.18.0`
+([`specs/notebook-runtime-requirements.txt`](../../specs/notebook-runtime-requirements.txt))
+and IJulia `1.34.4`. It then calls
 `./run.sh gnn`, which provisions a Python 3.12 runtime from the pin, runs the
 validator, and asserts the installed `gnn` version equals the pin's tag without
 the leading `v`. The validator already enforces that version equality, so the

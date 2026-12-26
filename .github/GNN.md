@@ -12,7 +12,9 @@ record with schema `gnn-importer-pin/v1`, which pins
 `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
 (`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`).
 
-The arm installs that commit into its own runtime (or uses
+The arm installs that commit with `--no-deps` and its exact helper dependencies
+from [`../specs/gnn-runtime-requirements.txt`](../specs/gnn-runtime-requirements.txt)
+under `--require-hashes` into its own runtime (or uses
 `$GNN_RUNTIME_PYTHON`, or a `$GNN_ROOT` checkout), verifies the recorded parser
 digests, then runs
 `python3 scripts/validate_gnn_spec.py --gnn-runtime <runtime> --julia julia --json`
