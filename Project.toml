@@ -13,7 +13,9 @@ Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 RxInfer = "86711068-29c9-4ff7-b620-ae75d7495b3d"
 
 [compat]
-Distributions = "0.25"
-Plots = "1"
-RxInfer = "6"
-julia = "1.10"
+# Exact notebook-environment pins (the last resolved values) keep fresh hosts
+# from silently adopting a new package generation; Julia 1.13 is the CI line.
+Distributions = "=0.25.136"
+Plots = "=1.41.11"
+RxInfer = "=6.2.0"
+julia = "1.13"

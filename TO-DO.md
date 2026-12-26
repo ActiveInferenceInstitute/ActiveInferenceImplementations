@@ -57,15 +57,11 @@ Sections:
       generates `docs/operations/gate-timings.md`; `./run.sh docs` fails when an arm is
       missing from that page.
 - [x] ✓ Added `docs/documentation-index.md` and linked it from the hub.
-- [ ] Regenerate `docs/operations/gate-timings.md`. The page records `Commit 4c7c708`, which
-      is not an ancestor of `origin/main` (`git merge-base --is-ancestor 4c7c708
-      origin/main` fails; that commit exists only on `origin/workflows/migration`),
-      and `scripts/measure_gates.py --check` asserts only that every
-      `./run.sh --list` arm has a row, so the stale environment block still passes
-      the docs arm. Refresh with `python3 scripts/measure_gates.py` on a clean main
-      checkout. Its `gnn` row still reads `gnn 5.0.3 (pin 8f293d9ba810)`; the
-      same refresh records the `v5.1.0` pin. Owner: repository maintainer; needs
-      a host with Julia 1.13, `uv`, and network access for the GNN runtime.
+- [x] ✓ Regenerated `docs/operations/gate-timings.md`; the checked-in page records
+      `Commit 5d23d33`, measured `2026-12-09 22:22 UTC`, and its `gnn` row now
+      reads `gnn 6.0.0 (pin 574a43ed2567)`. Future refreshes still use
+      `python3 scripts/measure_gates.py --skip notebooks` on a host with Julia
+      1.13, `uv`, and network access for the GNN runtime.
 
 ### 2026-11-12 — to-do truth pass
 
@@ -89,9 +85,9 @@ Sections:
       commit's exact blobs (`markdown_parser_parameter.py` is unchanged). The
       pin strings in `.github/GNN.md`, `docs/README.md`,
       `docs/verification/gnn-conformance.md` and `RxInfer.jl/01_message_passing.ipynb`
-      moved with it. `docs/operations/gate-timings.md` is generated, so its `gnn` row
-      (`gnn 5.0.3`, measured 2026-11-12) is not hand-edited; it moves with the
-      open regeneration item above. `docs/operations/gate-baseline.md` keeps its historical
+      moved with it. `docs/operations/gate-timings.md` was regenerated on
+      2026-12-09 (Commit `5d23d33`), so its current `gnn` row reads
+      `gnn 6.0.0 (pin 574a43ed2567)`; `docs/operations/gate-baseline.md` keeps its historical
       pre-change row.
       Upstream's `docs/downstream/importers.json` row needs re-observation once
       this lands.
