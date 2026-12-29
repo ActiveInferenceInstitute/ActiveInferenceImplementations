@@ -120,7 +120,9 @@ REQUIRED_SECTIONS = (
 # model it implements, and the VMP notebook must read its declarations.
 NOTEBOOKS = {
     "RxInfer.jl/00_intro.ipynb": ("specs/coin_flip.gnn.md", "ActInf_RxInfer"),
-    "RxInfer.jl/01_message_passing.ipynb": ("specs/normal_vmp.gnn.md", "spec_parameters()"),
+    "RxInfer.jl/01_message_passing.ipynb": (
+        "specs/normal_vmp.gnn.md", "spec_parameters()", "../specs/gnn-pin.json",
+    ),
 }
 SCALAR_PATTERN = re.compile(r"(?m)^[ \t]*([A-Za-z_]\w*)[ \t]*=[ \t]*\{[ \t]*\(([^)]*)\)[ \t]*\}")
 READER_INPUT_PREFIX = "gnn-reader-input-error:"

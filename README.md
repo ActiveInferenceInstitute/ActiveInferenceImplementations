@@ -60,10 +60,10 @@ The [downstream adoption guide](https://github.com/ActiveInferenceInstitute/Gene
 
 ## Prerequisites
 
-- [Julia](https://julialang.org/downloads/) 1.13 — the notebooks were refreshed
-  against RxInfer 6 and are executed on Julia 1.13 by the local gate. The `[compat]` bounds
-  in `Project.toml` follow the notebook dependencies (RxInfer 6 supports Julia
-  1.10 and newer).
+- Use [Julia](https://julialang.org/downloads/) 1.13 with the `julia-1.13`
+  notebook kernel. The project’s [`[compat]` entry](Project.toml) requires
+  `1.13 <= Julia < 2.0`. The notebook refresh and workflow use Julia 1.13
+  with RxInfer 6.
 - [Jupyter](https://jupyter.org/install) with the
   [IJulia](https://github.com/JuliaLang/IJulia.jl) kernel.
 - The Julia packages in [Project.toml](Project.toml):

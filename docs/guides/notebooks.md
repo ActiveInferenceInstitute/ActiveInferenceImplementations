@@ -128,5 +128,6 @@ These were observed running the gates on macOS and are recorded in the
   `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/opt/openssl@3/lib:/usr/lib` before
   starting Jupyter. `./run.sh notebooks` exports it automatically when
   `/opt/homebrew/opt/openssl@3/lib` exists.
-- The `[compat]` bounds allow Julia 1.10+, but the configuration exercised by CI
-  and the notebook refresh is Julia 1.13 with RxInfer 6.
+- The [project’s Julia bound](../../Project.toml) is `julia = "1.13"`
+  (`1.13 <= Julia < 2.0`). Julia 1.10 through 1.12 fall outside this range.
+  Use Julia 1.13 with RxInfer 6 to match the notebook refresh and workflow.

@@ -11,7 +11,7 @@ Julia package to install; `Project.toml` is the notebook environment.
 | --- | --- | --- |
 | [`README.md`](../../README.md) | source | Overview, prerequisites, getting started, verification. |
 | [`run.sh`](../../run.sh) | gate | The single entry point for every gate arm; CI calls the same arms. `./run.sh --list` prints them. |
-| [`Project.toml`](../../Project.toml) | environment | Julia notebook environment (RxInfer 6, Distributions, Plots, Random; Julia 1.10+ compat, exercised on 1.13). |
+| [`Project.toml`](../../Project.toml) | environment | Julia notebook environment with RxInfer 6, Distributions, Plots and Random. The bound is `1.13 <= Julia < 2.0`. The workflow uses Julia 1.13. |
 | [`uv.toml`](../../uv.toml) | tooling | Pins `uv` 0.13.7 for the GNN runtime and the notebook runtime. |
 | [`CONTRIBUTING.md`](../../CONTRIBUTING.md) | source | Contribution guidelines. |
 | [`CITATION.cff`](../../CITATION.cff) | metadata | Citation File Format record. |

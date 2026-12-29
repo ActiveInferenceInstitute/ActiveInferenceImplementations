@@ -2,9 +2,8 @@
 #
 #   julia --project=. -e 'using Pkg; Pkg.instantiate()'
 #
-# The compat bounds follow the notebook dependencies (RxInfer 6 requires Julia
-# 1.10 or newer). The configuration exercised by .github/workflows/ci.yml is
-# Julia 1.13 with the versions resolved from this file.
+# The notebook project sets its own Julia minimum. The workflow and IJulia
+# kernel use Julia 1.13 with the package versions pinned below.
 
 [deps]
 Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
