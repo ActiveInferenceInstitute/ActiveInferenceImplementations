@@ -57,11 +57,10 @@ Sections:
       generates `docs/operations/gate-timings.md`; `./run.sh docs` fails when an arm is
       missing from that page.
 - [x] ✓ Added `docs/documentation-index.md` and linked it from the hub.
-- [x] ✓ Regenerated `docs/operations/gate-timings.md`; the checked-in page records
-      `Commit 5d23d33`, measured `2026-12-09 22:22 UTC`, and its `gnn` row now
-      reads `gnn 6.0.0 (pin 574a43ed2567)`. Future refreshes still use
-      `python3 scripts/measure_gates.py --skip notebooks` on a host with Julia
-      1.13, `uv`, and network access for the GNN runtime.
+- [x] ✓ Published the [generated gate timings](docs/operations/gate-timings.md).
+      Read the Environment and Arms tables together for the measured commit,
+      date, parser pin and results. The [baseline](docs/operations/gate-baseline.md)
+      preserves the earlier comparison.
 
 ### 2026-11-12 — to-do truth pass
 
@@ -78,19 +77,12 @@ Sections:
 - [x] ✓ Checked for a `pymdp` / `inferactively-pymdp` dependency: there is none.
       The Python surface is `scripts/*.py` on the standard library, and the
       notebooks are Julia, so no 1.0.5 pin applies here.
-- [x] ✓ Raised the GNN pin from `v5.0.3` to the importer release `v5.1.0`
-      (2026-11-16). `specs/gnn-pin.json` records tag `v5.1.0` at
-      `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`, the commit the annotated tag
-      resolves to, with the four changed parser digests recomputed from that
-      commit's exact blobs (`markdown_parser_parameter.py` is unchanged). The
-      pin strings in `.github/GNN.md`, `docs/README.md`,
-      `docs/verification/gnn-conformance.md` and `RxInfer.jl/01_message_passing.ipynb`
-      moved with it. `docs/operations/gate-timings.md` was regenerated on
-      2026-12-09 (Commit `5d23d33`), so its current `gnn` row reads
-      `gnn 6.0.0 (pin 574a43ed2567)`; `docs/operations/gate-baseline.md` keeps its historical
-      pre-change row.
-      Upstream's `docs/downstream/importers.json` row needs re-observation once
-      this lands.
+- [x] ✓ The 2026-11-16 importer migration moved the pin from `v5.0.3` to
+      `v5.1.0` (repository commit `f1b2d29`). A later change (`f390d3f`)
+      bound GNN `v6.0.0` to `fe5f9cc0d717`. See the [parser pin](specs/gnn-pin.json)
+      for the active tag, full commit and digests, and the [timing table](docs/operations/gate-timings.md)
+      for the revision actually measured. Upstream’s `docs/downstream/importers.json`
+      row still needs independent re-observation.
 
 ### 2026-11-13 — bounded validator contract qualification
 

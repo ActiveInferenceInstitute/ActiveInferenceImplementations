@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 import venv
 from pathlib import Path
@@ -49,6 +50,30 @@ class WorkflowPinDocsTest(unittest.TestCase):
         required = re.search(r'required-version = "([^"]+)"', uv)
         self.assertIsNotNone(required)
         self.assertIn(f'`required-version = "{required.group(1)}"`', prose)
+
+    def test_vmp_notebook_points_to_the_parser_pin(self) -> None:
+        path = ROOT / "RxInfer.jl" / "01_message_passing.ipynb"
+        notebook = json.loads(path.read_text(encoding="utf-8"))
+        prose = [
+            "".join(cell["source"]) for cell in notebook["cells"]
+            if cell["cell_type"] == "markdown"
+        ]
+        signposts = [text for text in prose if "specs/gnn-pin.json" in text]
+        self.assertTrue(any("](../specs/gnn-pin.json)" in text for text in signposts))
+        pin = json.loads((ROOT / "specs" / "gnn-pin.json").read_text(encoding="utf-8"))
+        for text in signposts:
+            for tag in re.findall(r"\bv\d+\.\d+\.\d+\b", text):
+                self.assertEqual(tag, pin["tag"])
+            for revision in re.findall(r"\b[0-9a-f]{7,40}\b", text):
+                self.assertTrue(pin["commit"].startswith(revision), revision)
+
+    def test_notebook_guides_follow_project_julia_compat(self) -> None:
+        project = tomllib.loads((ROOT / "Project.toml").read_text(encoding="utf-8"))
+        minimum = project["compat"]["julia"]
+        for name in ("README.md", "docs/guides/notebooks.md", "docs/reference/repository-layout.md"):
+            with self.subTest(path=name):
+                text = (ROOT / name).read_text(encoding="utf-8")
+                self.assertIn(f"{minimum} <= Julia < 2.0", text)
 
     def test_a_stale_sha_is_detected(self) -> None:
         workflow = action_pins("uses: astral-sh/setup-uv@" + "a" * 40)
