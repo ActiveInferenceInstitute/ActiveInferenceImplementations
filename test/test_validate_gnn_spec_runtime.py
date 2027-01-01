@@ -17,7 +17,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from test_validate_gnn_spec import FixtureCase, PIN, ROOT, git_fixture, vgs
+from test_validate_gnn_spec import PIN, ROOT, FixtureCase, git_fixture, vgs
 
 RUNTIME = os.environ.get("GNN_RUNTIME_PYTHON")
 JULIA = os.environ.get("JULIA_BIN") or shutil.which("julia")

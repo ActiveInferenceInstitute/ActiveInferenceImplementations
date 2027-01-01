@@ -15,10 +15,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import tomllib
 import unittest
 import venv
 from pathlib import Path
+
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTION_PIN = re.compile(r"([\w.-]+/[\w./-]+)@([0-9a-f]{40})")
